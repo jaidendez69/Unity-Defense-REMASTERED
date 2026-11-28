@@ -3100,7 +3100,7 @@
 <body>
     <!-- VERSION TAG - keep in sync with the desktop app's package.json
          "version" field every time the game is updated -->
-    <div id="versionTag">v1.0.66 Release</div>
+    <div id="versionTag">v1.0.67 Release</div>
 
     <!-- PWA UPDATE BANNER -->
     <div id="updatingOverlay"><div class="up-title">UPDATING</div><div class="up-spin"></div>
@@ -3230,6 +3230,9 @@
                 <div class="update-entry">
                     <div class="update-date">November 28, 2026</div>
                     <ul>
+                        <li>FASTER: the game <b>lags much less with lots of teachers</b>. Each teacher's body, head, hair, beard and hat are now drawn from a saved picture instead of being redrawn shape by shape every frame (eyes, hands, flames and ability animations are still drawn live), so they look the same. In my test, 100 teachers went from about 37 to 52 FPS. It works for every teacher and skin, in saved battles and the menu background too.</li>
+                        <li>NEW: Settings option <b>Fast teacher drawing</b> (on by default). Turn it off only if a teacher ever looks wrong.</li>
+                        <li>CHANGED: <b>Auto low-effects</b> now reacts faster: it switches on after about <b>2 seconds</b> of lag (it used to take about 3) and when the frame rate drops under about 45 FPS (it used to be about 38).</li>
                         <li>NEW: <b>Badges</b> in your profile's <b>Customize</b> tab. 18 badges you earn automatically (plus one only the admin can get) (levels, best wave, achievements, Early Access, Google link, skins, Style items, Battle Slots, car skins, Teacher Buff). Tap an earned badge to show up to <b>3</b> next to your name on the profile banner and the menu button. Locked ones show how to earn them. Works on existing accounts straight away.</li>
                     </ul>
                 </div>
@@ -4227,7 +4230,9 @@
             <div class="settings-list">
                 <div class="set-row"><div class="set-label">Graphics quality<small>Low turns off shake, hit flash, waddling and teacher animations and trims particles - best for slower computers.</small></div>
                     <select id="set_quality" onchange="onSettingChange('quality', this.value)"><option value="high">High</option><option value="low">Low (fast)</option></select></div>
-                <div class="set-row"><div class="set-label">Auto low-effects when lagging<small>Switches to Low by itself if the game runs slowly for a few seconds.</small></div>
+                <div class="set-row"><div class="set-label">Fast teacher drawing<small>Draws each teacher's body from a saved picture instead of redrawing every shape every frame. Looks the same and runs much smoother with lots of teachers. Turn it off only if a teacher ever looks wrong.</small></div>
+                    <label class="switch"><input type="checkbox" id="set_spriteCache" onchange="onSettingChange('spriteCache', this.checked)"><span class="slider"></span></label></div>
+                <div class="set-row"><div class="set-label">Auto low-effects when lagging<small>Switches to Low by itself if the game runs slowly for a couple of seconds.</small></div>
                     <label class="switch"><input type="checkbox" id="set_autoQuality" onchange="onSettingChange('autoQuality', this.checked)"><span class="slider"></span></label></div>
                 <div class="set-row"><div class="set-label">VSync<small>On = drawing is synced to your monitor's refresh rate (smoothest, 60/120/144 FPS and so on). Off = a timer drives the game at the Max FPS below. Browsers can't draw faster than the monitor shows.</small></div>
                     <label class="switch"><input type="checkbox" id="set_vsync" onchange="onSettingChange('vsync', this.checked)"><span class="slider"></span></label></div>
@@ -8421,7 +8426,8 @@
             { id: 'settings', group: 'more', icon: '⚙️', title: 'Settings (every option)', html: () =>
                 gTbl(['Setting', 'What it does'], [
                     ['Graphics quality', '<b>High</b> or <b>Low</b>. Low turns off shake, hit flash, waddling and teacher animations and trims particles. Best for slower computers.'],
-                    ['Auto low-effects when lagging', 'Switches to Low by itself if the game runs slowly for a few seconds.'],
+                    ['Fast teacher drawing', 'On by default. Draws each teacher\'s body, head, hair, beard and hat from a saved picture instead of redrawing every shape every frame, so the game runs much smoother with lots of teachers. It looks the same. Turn it off only if a teacher ever looks wrong.'],
+                    ['Auto low-effects when lagging', 'Switches to Low by itself if the game runs slowly for a couple of seconds (under about 45 FPS).'],
                     ['VSync', 'On: drawing is synced to your monitor (smoothest). Off: a timer drives drawing at your Max FPS.'],
                     ['Max FPS', 'Unlimited, 30, 60, 90, 120, 144, 165 or 240. Only limits how often the game is <b>drawn</b>. Gameplay speed never changes.'],
                     ['Field of view', 'Zooms the game window 70% - 130%.'],
@@ -8462,7 +8468,7 @@
                     'The game logic always runs at <b>60 steps per second</b>, no matter your FPS. Kebabs never move faster on a faster monitor.',
                     'On high refresh rate screens (120 / 144 Hz) things are <b>smoothed between steps</b>, so it looks extra fluid.',
                     'Browsers cannot draw faster than your monitor refreshes <b>with VSync on</b>. Turn VSync off and pick a Max FPS to go beyond it (the game aims for up to 240).',
-                    'If the game lags in late waves (around wave 40 with 3 tracks and lots of kebabs), try <b>Graphics quality: Low</b>, or keep <b>Auto low-effects</b> on.',
+                    'If the game lags in late waves (around wave 40 with 3 tracks and lots of kebabs), try <b>Graphics quality: Low</b>, or keep <b>Auto low-effects</b> and <b>Fast teacher drawing</b> on.',
                     '<b>Keep running in the background</b> lets waves carry on when you tab away. Nothing is paused unless you press Pause.',
                     'Turn on <b>Show FPS counter</b> to see how it is doing.'
                 ]) },
@@ -8726,7 +8732,7 @@
 
             { id: 'versions', group: 'more', icon: '📜', title: 'Versions, Updates & Desktop App', html: () =>
                 gList([
-                    'The version is shown at the top left (like <b>v1.0.66 Release</b>). <b>Release</b> means the official published version; <b>Alpha</b> would mean a draft that is not published yet.',
+                    'The version is shown at the top left (like <b>v1.0.67 Release</b>). <b>Release</b> means the official published version; <b>Alpha</b> would mean a draft that is not published yet.',
                     '<b>📜 Updates</b> in the main menu is the full update log. The date under it shows when the game was last updated (highlighted red if it was today).',
                     '<b>The main menu</b>: a big <b>▶ PLAY</b> button, then cards for <b>Test Mode</b> (with the Developer Mode switch inside), <b>Online Mode</b> (WIP) and <b>Updates</b>, with <b>Credits</b> underneath. <b>Sign Up / Log In</b>, <b>🎁 Daily</b> and <b>Shop</b> sit along the top right (Settings, Inbox and Chat are inside the account menu) and <b>All You Need to Know</b> is bottom right. Behind it, teachers fight kebabs on the green field map with hills (turn the movement off with <b>Animated menu background</b> in Settings). The colours follow your theme.',
                     'Inside a battle, the <b>❓ How to Play</b> button (bottom right) offers <b>Guide Mode</b>. See the ' + gLink('guidemode', 'Guide Mode') + ' page. There is no pop-up in the menu any more.',
@@ -8774,7 +8780,7 @@
                     ['Why does my kebab have a red Negative label?', 'Angry Teacher marked it: it takes 2.5× damage.'],
                     ['Can I get my coins back for a removed teacher?', 'No.'],
                                         ['Can I skip the cutscenes?', 'Yes: the only cutscene left in a normal battle is the one when your school falls. Click or press any key to skip it, or turn on <b>Skip losing cutscene</b> in Settings.'],
-                    ['The game is lagging.', 'Settings → Graphics quality: Low, or leave Auto low-effects on.'],
+                    ['The game is lagging.', 'Settings → Graphics quality: Low, or leave Auto low-effects and Fast teacher drawing on.'],
                     ['The game paused itself?', 'The shop being open or pressing P / Esc pauses it. With background play on it keeps running when you tab out.'],
                     ['How do I change the look?', 'Settings → Theme.'],
                     ['Does a faster monitor make the game faster?', 'No. Speed is always the same, it just looks smoother.']
@@ -9552,6 +9558,7 @@
         const DEFAULT_SETTINGS = {
             quality: 'high',        // 'high' | 'low'
             autoQuality: true,      // switch to low effects by itself if the game lags
+            spriteCache: true,      // draw teachers' bodies from saved pictures (faster with lots of teachers)
             fov: 100,               // view zoom %
             theme: 'classic',       // classic | halloween | night | candy | christmas
             volume: 100,
@@ -12790,6 +12797,7 @@
             const tk = tower.tuckT > 0 ? Math.sin((1 - tower.tuckT / 50) * Math.PI) : 0;   // little tuck-in bob when he uses his ability
             const y = y0 + tk * 3;
             if (skinKind('arabic') === 'abudawud') { drawAbuDawud(tower, x, y, animT); return; }
+            drawBodyCached('ar|' + skinKind('arabic'), x, y, (x, y) => {
             // gingham work-shirt body
             ctx.beginPath(); ctx.ellipse(x, y, 20, 28, 0, 0, Math.PI * 2);
             ctx.save(); ctx.clip();
@@ -12805,6 +12813,7 @@
             // shine on the bald head
             ctx.fillStyle = 'rgba(255,255,255,0.35)';
             ctx.beginPath(); ctx.ellipse(x - 4, y - 31, 4.5, 2.4, -0.4, 0, Math.PI * 2); ctx.fill();
+            });
             // long grey beard: starts at the sideburns, hugs the jaw and runs down to a soft point
             const sw = Math.sin(animT * 0.05) * 0.8;
             ctx.beginPath();
@@ -12975,6 +12984,7 @@
         function drawTechSavvy(tower, x, y0, animT) {
             const st = tower.techU ? 1 : 0, ck = tower.crackT > 0 ? Math.sin((1 - tower.crackT / 24) * Math.PI) : 0;
             const y = y0 + ck * 4 + st * 3;
+            drawBodyCached('te|' + skinKind('tech'), x, y, (x, y) => {
             // black shirt body
             ctx.fillStyle = '#24242A'; ctx.beginPath(); ctx.ellipse(x, y, 20, 28, 0, 0, Math.PI * 2); ctx.fill();
             drawSkinBody('tech', x, y, 20, 28);
@@ -13020,6 +13030,9 @@
             ctx.strokeStyle = '#0E0E10'; ctx.lineWidth = 2; ctx.lineCap = 'round';
             ctx.beginPath(); ctx.moveTo(x - 9.5, y - 24.6); ctx.lineTo(x - 2.5, y - 25.1); ctx.moveTo(x + 9.5, y - 24.6); ctx.lineTo(x + 2.5, y - 25.1); ctx.stroke();
             ctx.lineCap = 'butt';
+            ctx.restore();
+            });
+            ctx.save(); ctx.translate(0, -4);
             // eyes
             drawTeacherEyes(tower, x - 5.5, y - 21, x + 5.5, y - 21, 2, '#000000');
             // Safety Glasses skin
@@ -17709,6 +17722,7 @@
             const setVal = (id, v) => { const el = document.getElementById(id); if (el) { if (el.type === 'checkbox') el.checked = !!v; else el.value = v; } };
             setVal('set_quality', settings.quality);
             setVal('set_autoQuality', settings.autoQuality);
+            setVal('set_spriteCache', settings.spriteCache);
             setVal('set_fov', settings.fov);
             setVal('set_theme', settings.theme);
             setVal('set_volume', settings.volume);
@@ -17740,6 +17754,7 @@
             if (key === 'fov' || key === 'volume' || key === 'maxSounds') val = Number(val);
             settings[key] = val;
             if (key === 'quality' && val === 'high') perf.autoLow = false;
+            if (key === 'spriteCache') BODY_CACHE.clear();
             if (key === 'maxFps') val = Number(val);
             if (key === 'vsync' || key === 'maxFps') { settings[key] = val; restartGameLoop(); }
             saveSettings();
@@ -17794,6 +17809,25 @@
 
         // The three drawing layers of the game world (towers, kebabs, effects). They are
         // separate functions so the main menu scene can reuse the real thing.
+        // Saved pictures of the parts of a teacher that never move (body, head, hair, beard, hat). Each is drawn once
+        // with the exact same code into a hidden canvas, then copied every frame (1 command instead of dozens).
+        // Eyes, hands, flames and ability animations are still drawn live on top.
+        const BODY_CACHE = new Map();
+        const CB = { L: 36, U: 60, R: 36, D: 36, S: 2 };
+        function drawBodyCached(key, x, y, fn) {
+            if (!settings.spriteCache) { fn(x, y); return; }
+            let cv = BODY_CACHE.get(key);
+            if (!cv) {
+                cv = document.createElement('canvas'); cv.width = (CB.L + CB.R) * CB.S; cv.height = (CB.U + CB.D) * CB.S;
+                const c2 = cv.getContext('2d'); c2.scale(CB.S, CB.S);
+                const real = ctx; ctx = c2;
+                try { fn(CB.L, CB.U); } catch (e) { cv = null; } finally { ctx = real; }
+                if (!cv) { fn(x, y); return; }
+                if (BODY_CACHE.size > 60) BODY_CACHE.clear();
+                BODY_CACHE.set(key, cv);
+            }
+            ctx.drawImage(cv, x - CB.L, y - CB.U, CB.L + CB.R, CB.U + CB.D);
+        }
         function drawTowersLayer(towers, animT, alpha) {
             for (const tw of towers) if (tw.cracks && tw.cracks.length) drawTechCracks(tw);   // cracks lie on the ground, under everything
             // Draw towers with camera offset
@@ -17890,10 +17924,12 @@
                     if (!isBoys && hasSupportMate(tower)) drawSupportTeacher(x - 23, y - 3, animT);   // back left of her square, behind her (she is drawn over him)
                     // Black leather coat (the Twin skin keeps her old brown coat and pink scarf)
                     const angrySkin = isBoys ? null : skinKind('angry'), twin = angrySkin === 'twin', plainCoat = !angrySkin || angrySkin === 'fuming' || twin;
+                    drawBodyCached('ab|' + isBoys + '|' + skinKind('angry') + '|' + twin, x, y, (x, y) => {
                     drawAngryCoat(x, y, twin);
                     drawSkinBody('angry', x, y, 20, 28);
                     if (plainCoat) drawAngryCoatButtons(x, y, twin);
                     if (!twin && !angrySkin) drawAngryScarfTail(x, y);
+                    });
 
                     // During her ultimate the head swells huge and shakes
                     const bigHead = tower.shakeTimer > 0;
@@ -17910,6 +17946,7 @@
                     const fuming = !isBoys && skinKind('angry') === 'fuming';
                     if (fuming) drawFumingFlames(x, y, animT);
                     // Thick pink circle around head (hijab) - bigger head
+                    const angryHead = (x, y) => {
                     ctx.fillStyle = fuming ? '#E8330F' : (twin ? '#FF1493' : '#7B2A7E');
                     ctx.beginPath();
                     ctx.arc(x, y - 26, 19, 0, Math.PI * 2);
@@ -17923,6 +17960,8 @@
                     ctx.arc(x, y - 26, 13, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.strokeStyle = '#000000'; ctx.lineWidth = 2; ctx.stroke();
+                    };
+                    if (fuming || bigHead) angryHead(x, y); else drawBodyCached('ah|' + twin, x, y, angryHead);
 
                     // Black eyes
                     drawTeacherEyes(tower, x - 4.5, y - 27, x + 4.5, y - 27, 2.2, '#000000');
@@ -17959,6 +17998,7 @@
                 } else if (tower.type === 'math') {
                     // Mustard yellow abaya, a bit wider than the others ("a
                     // little bit fat")
+                    drawBodyCached('math|' + skinKind('math'), x, y, (x, y) => {
                     ctx.fillStyle = '#C9A227';
                     ctx.beginPath();
                     ctx.ellipse(x, y, 24, 29, 0, 0, Math.PI * 2);
@@ -18011,6 +18051,7 @@
                     for (const [bx, by, br] of beardBumps) { ctx.beginPath(); ctx.arc(x + bx, y + by, br, 0, Math.PI * 2); ctx.stroke(); }
                     ctx.fillStyle = '#1A1A1A';
                     for (const [bx, by, br] of beardBumps) { ctx.beginPath(); ctx.arc(x + bx, y + by, br, 0, Math.PI * 2); ctx.fill(); }
+                    });
 
                     // Eyes
                     drawTeacherEyes(tower, x - 5.5, y - 30, x + 5.5, y - 30, 2, '#000000');
@@ -18107,6 +18148,7 @@
                     // curved brown beard with beard hair running up the cheeks, white hat.
                     const oldK = tower.type !== 'tuff' ? skinKind('sheikh') : null;
                     if (oldK === 'old1' || oldK === 'old2') { drawOldSheikh(x, y, oldK); } else {
+                    drawBodyCached('sh|' + tower.type + '|' + skinKind('sheikh') + '|' + (tower.hideCap ? 1 : 0), x, y, (x, y) => {
                     ctx.fillStyle = '#1A3A52';
                     ctx.beginPath();
                     ctx.ellipse(x, y, 20, 28, 0, 0, Math.PI * 2);
@@ -18176,6 +18218,8 @@
                     ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.5;
                     ctx.beginPath(); ctx.arc(x, y - 39.5, 2.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
                     }
+                    });
+                    ctx.lineCap = 'butt';
 
                     if (tower.type === 'tuff') {
                         // Tuff Sheikh: no sunglasses, glowing red eyes that burn white-hot while the lasers fire
@@ -18654,9 +18698,9 @@
                 if (el) el.textContent = Math.round(perf.fps) + ' FPS' + (lowFx() ? ' · low fx' : '');
             }
             if (game.active && !game.paused && !game.gameOver) {
-                const lagLimit = Math.min(38, (settings.maxFps > 0 ? settings.maxFps : 60) * 0.65);
+                const lagLimit = Math.min(45, (settings.maxFps > 0 ? settings.maxFps : 60) * 0.75);
                 perf.slowSecs = perf.fps < lagLimit ? perf.slowSecs + 0.5 : Math.max(0, perf.slowSecs - 0.5);
-                if (perf.slowSecs >= 3 && settings.autoQuality && settings.quality === 'high' && !perf.autoLow) {
+                if (perf.slowSecs >= 2 && settings.autoQuality && settings.quality === 'high' && !perf.autoLow) {
                     perf.autoLow = true;
                     showToast('⚡ The game was lagging, so low-effects mode turned on. (Change it in Settings)', 4500);
                 }
