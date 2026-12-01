@@ -3253,6 +3253,16 @@ window.UDR_BG_ONLY=true;
             <h2>📜 Update Log</h2>
             <div class="update-list">
                 <div class="update-entry">
+                    <div class="update-date">December 2, 2026</div>
+                    <ul>
+                        <li><b>📋 Roll Call</b>'s <b>Desk Slam</b> is now <b>4 curved waves</b> that fly out of the desk, reaching <b>3 times the Wise Sheikh's ultimate range</b> (about 4.8 tiles, it was 3).</li>
+                        <li>CHANGED: the ultimates of <b>🔧 Tech Savvy</b> and <b>📋 Roll Call</b> fill up faster. Tech Savvy's now fills by itself in about <b>30 seconds</b> (was 40). Roll Call's fills in about <b>55 seconds</b> (was 80) and gets <b>8%</b> (was 6%) every time he uses Hands on heads!.</li>
+                        <li>CHANGED: more health for the Quad teachers. <b>📋 Roll Call</b> now has <b>20</b> health (was 12) and <b>🔧 Tech Savvy</b> has <b>14</b> (was 10). Teachers already in saved battles get the extra health too.</li>
+                        <li><b>Test Mode</b> now unlocks <b>📋 Roll Call</b> for free like the other teachers, and the Test panel has an <b>Unlock Roll Call</b> button.</li>
+                        <li><b>📋 Roll Call</b> now has straight <b>eyebrows</b>. The beard patches on the sides of his face sit a little lower and the beard line near his chin is raised a little.</li>
+                    </ul>
+                </div>
+                <div class="update-entry">
                     <div class="update-date">December 1, 2026</div>
                     <ul>
                         <li>NEW: <b>📋 Roll Call</b>'s look: a plain <b>white t-shirt</b>, a big round face with big cheeks, <b>black Minecraft-Steve-style hair</b>, and a <b>beard</b> that stays on his face: thick on both sides of his jaw and joined by a thin line along his chin. </li>
@@ -4167,6 +4177,7 @@ window.UDR_BG_ONLY=true;
             <button class="test-btn" onclick="testUnlockAngry()">Unlock Angry Teacher</button>
             <button class="test-btn" onclick="testUnlockArabic()">Unlock Arabic Expert</button>
             <button class="test-btn" onclick="testUnlockTech()">Unlock Tech Savvy</button>
+            <button class="test-btn" onclick="testUnlockRoll()">Unlock Roll Call</button>
             <button class="test-btn" onclick="testUnlockUpgrades()">Unlock All Upgrades</button>
             <button class="test-btn" onclick="testFullHeal()">Full Heal School</button>
         </div>
@@ -4871,8 +4882,13 @@ window.UDR_BG_ONLY=true;
             game.towers = [];
             (saved.towers || []).forEach(t => {
                 const tower = new Tower(t.col, t.row, t.type);
+                const newMax = tower.maxHp;
                 tower.hp = t.hp;
                 tower.maxHp = t.maxHp;
+                if ((t.type === 'tech' || t.type === 'roll') && t.maxHp < newMax) {   // new, higher health also applies to teachers in saved battles
+                    tower.hp = Math.min(newMax, t.hp + (newMax - t.maxHp));
+                    tower.maxHp = newMax;
+                }
                 game.towers.push(tower);
             });
 
@@ -5084,6 +5100,8 @@ window.UDR_BG_ONLY=true;
                 document.getElementById('arabicBtn').style.display = 'block';
                 game.techUnlocked = true;
                 document.getElementById('techBtn').style.display = 'block';
+                game.rollUnlocked = true;
+                document.getElementById('rollBtn').style.display = 'block';
                 updateQuitBtnVisibility();
 
                 updateCurrentAccount(acc => {
@@ -5127,7 +5145,7 @@ window.UDR_BG_ONLY=true;
         // Keep this in sync with the most recent changelog entry's date
         // every time the game updates - shown on the main menu, and turns
         // red for the rest of that same calendar day.
-        const LAST_UPDATE_DATE = '2026-12-01';
+        const LAST_UPDATE_DATE = '2026-12-02';
 
         function updateLastUpdateDateDisplay() {
             const el = document.getElementById('lastUpdateDate');
@@ -7968,12 +7986,12 @@ window.UDR_BG_ONLY=true;
                 gTbl(['', '🧑‍🏫 Wise Sheikh', '👩‍🏫 Angry Teacher', '📐 Mathematician', '🪑 Arabic Expert', '🔧 Tech Savvy', '📋 Roll Call'], [
                     ['How you get them', 'Available from the start', 'Hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.angry + ' 🪙', 'Hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.math + ' 🪙', '<b>The Quad only</b>: hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.arabic + ' 🪙', '<b>The Quad only</b>: hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.tech + ' 🪙', '<b>The Quad only</b>: hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.roll + ' 🪙'],
                     ['Cost to place', 'First 2 free, then about 65 + 2.6 per wave (max 163)', 'about 150 + 3 per wave (no max)', getMathCost() + ' 🪙 each (flat)', getArabicCost() + ' 🪙 each (flat)', getTechCost() + ' 🪙 each (flat, max 5)', getRollCost() + ' 🪙 each (flat, max 5)'],
-                    ['Health', '10', '8', '125', '12', '10', '12'],
+                    ['Health', '10', '8', '125', '12', '14', '20'],
                     ['Range', '2 tiles', '2 tiles (no throwing)', '2 tiles', '2 tiles (no throwing)', '3 tiles (no throwing)', '3 tiles (no throwing)'],
                     ['Main attack', 'Throws Arabic letters (upright sentences with Long Shebab, 1 per second): 25 damage, 2 per second', 'None. Marks 1 kebab every 5 s so it takes 2.5× damage', 'None. "Shhhh!" every 6 s: 100 damage and knockback to 3 kebabs', 'None. "Tuck your chair in, sit on the floor!" every 8 s: 2 kebabs sink half into the floor for 3 s and cannot move', 'None. "Cracka!" every ~3 s: a crack opens in the ground for 5 s and each kebab that walks over it has a 1 in 5 chance to fall in and be defeated', 'None. "Hands on heads!" every 5 s: 4 kebabs take damage over 3 s, walk slower and shake'],
-                    ['Ultimate', '🔥 SHEBAB: blast around him for 30% of each kebab\'s current health', '🔥 BOYS: 6 spinning pink circles', 'Random: 📐 Algebra Swarm or 📏 Beam Pull', 'None (🪪 Uniform Check with the buff)', '🏎️ Racecar: a CO2 racecar hits the kebab nearest the school for 50% of its health', '💥 Desk Slam: a shockwave hits every kebab it passes for 35% of its current health'],
+                    ['Ultimate', '🔥 SHEBAB: blast around him for 30% of each kebab\'s current health', '🔥 BOYS: 6 spinning pink circles', 'Random: 📐 Algebra Swarm or 📏 Beam Pull', 'None (🪪 Uniform Check with the buff)', '🏎️ Racecar: a CO2 racecar hits the kebab nearest the school for 50% of its health', '💥 Desk Slam: 4 curved waves fly out (3x the Wise Sheikh\'s ultimate range) and hit every kebab for 35% of its current health'],
                     ['Buff (1000 💚 each)', '📜 Long Shebab: sentences that hit 3 times', '📣 Whistle: replaces BOYS! (blasts the 3 kebabs nearest the school)', '🎯 Area Strike: replaces Algebra Swarm', '🪪 Uniform Check: gives him an ultimate', '- (no buff yet)', '- (no buff yet)'],
-                    ['Ultimate charges by', 'Killing blows (+20% each) and +10% every wave you clear', 'Marking a kebab with Negative (+20% each)', 'Time (about 17 seconds) and each kebab he shushes (+2%)', '- (with the buff: time, about 75 seconds, and +5% every time he tucks)', 'Time (about 40 seconds) and +8% every time a kebab falls in a crack', 'Time (about 80 seconds) and +6% every Hands on heads!'],
+                    ['Ultimate charges by', 'Killing blows (+20% each) and +10% every wave you clear', 'Marking a kebab with Negative (+20% each)', 'Time (about 17 seconds) and each kebab he shushes (+2%)', '- (with the buff: time, about 75 seconds, and +5% every time he tucks)', 'Time (about 30 seconds) and +8% every time a kebab falls in a crack', 'Time (about 55 seconds) and +8% every Hands on heads!'],
                     ['Best at', 'Steady damage and finishing kebabs', 'Boosting everyone else\'s damage', 'Slowing kebabs and tanking hits', 'Freezing the leaders so everyone else can hit them', 'Removing the leaders (falls and racecars)', 'Slowing and softening the leaders, then big shockwaves']
                 ]) +
                 gTip('Each teacher has its own cap: up to <b>' + BASE_TOWER_CAP + ' Wise Sheikhs</b>, <b>5 Angry Teachers</b>, <b>7 Mathematicians</b>, <b>7 Arabic Experts</b>, <b>5 Tech Savvys</b> and <b>5 Roll Calls</b>. The shop\'s <b>More Teachers</b> lets you pick teachers and raise each one\'s cap by <b>1</b>.') },
@@ -8093,7 +8111,7 @@ window.UDR_BG_ONLY=true;
                 gTip('Place him next to your Wise Sheikhs near a corner where kebabs are about to escape.') },
 
             { id: 'tech', group: 'teachers', icon: '🔧', title: 'Tech Savvy', html: () =>
-                gStats([['Health', '10'], ['Range', '3 tiles'], ['Attack', 'Cracka!'], ['Crack cooldown', '10 s'], ['Crack stays open', '5 s'], ['Ultimate', 'Racecar'], ['Limit', '5']]) +
+                gStats([['Health', '14'], ['Range', '3 tiles'], ['Attack', 'Cracka!'], ['Crack cooldown', '10 s'], ['Crack stays open', '5 s'], ['Ultimate', 'Racecar'], ['Limit', '5']]) +
                 '<p>A young teacher in a <b>black shirt</b> with <b>light skin</b>, a <b>thick black hair frame</b> around his face, a <b>moustache</b> and a <b>faded beard</b>, with a moustache that leaves a gap above it and only joins it at the ends, that climbs up the sides of his face in two triangles (like the Wise Sheikh\'s) and is flat at the bottom. He only teaches on <b>The Quad</b>.</p>' +
                 '<h4>Cracka! (his attack)</h4>' +
                 gList([
@@ -8104,7 +8122,7 @@ window.UDR_BG_ONLY=true;
                 ]) +
                 '<h4>🏎️ Racecar (his ultimate, no voice line)</h4>' +
                 gList([
-                    'It fills by itself (about <b>40 seconds</b>) and with every kebab that falls in a crack. When he glows, <b>click him</b>. If there is no kebab to chase, the click does nothing and the ultimate stays ready.',
+                    'It fills by itself (about <b>30 seconds</b>) and with every kebab that falls in a crack. When he glows, <b>click him</b>. If there is no kebab to chase, the click does nothing and the ultimate stays ready.',
                     'He crouches and <b>sets up a little wooden CO2 racecar for 2.5 seconds</b> (a bar fills beside him). During that time his ultimate does not charge.',
                     'Then the car drives straight at the <b>kebab nearest the school</b>, going <b>0.5 faster than that kebab</b>. It <b>explodes on it for 50% of its health</b>. A kebab that is below half health is defeated. Boss kebabs lose 20% instead.',
                     '<b>Two cars never chase the same kebab.</b> If another car already has the closest one, the new car goes for the next closest.',
@@ -8119,8 +8137,8 @@ window.UDR_BG_ONLY=true;
                 gTip('Cracks work best right where the track bends, because kebabs stack up and each one rolls its own chance.') },
 
             { id: 'roll', group: 'teachers', icon: '📋', title: 'Roll Call', html: () =>
-                gStats([['Health', '12'], ['Range', '3 tiles'], ['Attack', 'Hands on heads!'], ['Attack cooldown', '5 s'], ['Ultimate', 'Desk Slam'], ['Limit', '5']]) +
-                '<p>A teacher with a <b>big round body</b> (a bit bigger than the Mathematician), a plain <b>white t-shirt</b>, a big round face with <b>big cheeks</b>, <b>black Minecraft-Steve-style hair</b> (thin flat top and short square sides) and a <b>beard</b> that stays on his face: thick on both sides of his jaw and joined by a thin line along his chin. His attack colour is <b>orange</b>.</p>' +
+                gStats([['Health', '20'], ['Range', '3 tiles'], ['Attack', 'Hands on heads!'], ['Attack cooldown', '5 s'], ['Ultimate', 'Desk Slam'], ['Limit', '5']]) +
+                '<p>A teacher with a <b>big round body</b> (a bit bigger than the Mathematician), a plain <b>white t-shirt</b>, a big round face with <b>big cheeks</b>, <b>straight eyebrows</b>, <b>black Minecraft-Steve-style hair</b> (thin flat top and short square sides) and a <b>beard</b> that stays on his face: thick on both sides of his jaw and joined by a thin line along his chin. His attack colour is <b>orange</b>.</p>' +
                 '<h4>Hands on heads! (his attack)</h4>' +
                 gList([
                     'Every <b>5 seconds</b>, if kebabs are within <b>3 tiles</b>, he shouts <b>"Hands on heads!"</b>. The <b>4 kebabs closest to the school</b> in range put their hands on their heads for <b>3 seconds</b>.',
@@ -8129,8 +8147,8 @@ window.UDR_BG_ONLY=true;
                 ]) +
                 '<h4>Desk Slam (his ultimate)</h4>' +
                 gList([
-                    'It fills about <b>80 seconds</b> by itself, plus <b>' + RC_HANDS_CHARGE + '%</b> every time he uses Hands on heads. When he glows, <b>click him</b>.',
-                    'He lifts a desk and <b>slams it down</b>: a <b>shockwave</b> spreads out about <b>3 tiles</b> and hits every kebab it passes for <b>35% of its current health</b> (bosses take <b>10% of their max health</b>).',
+                    'It fills in about <b>55 seconds</b> by itself, plus <b>' + RC_HANDS_CHARGE + '%</b> every time he uses Hands on heads. When he glows, <b>click him</b>.',
+                    'He lifts a desk and <b>slams it down</b>: <b>4 curved waves</b> fly out of the desk, reaching <b>3 times the Wise Sheikh\'s ultimate range</b> (about <b>4.8 tiles</b>), and hit every kebab they pass for <b>35% of its current health</b> (bosses take <b>10% of their max health</b>).',
                     'If there are no kebabs on the map, the click does nothing and the ultimate stays ready.'
                 ]) +
                 '<h4>How to get him</h4>' +
@@ -10771,10 +10789,10 @@ window.UDR_BG_ONLY=true;
         const MATH_SHUSH_CHARGE = 2, ARABIC_TUCK_CHARGE = 5, SHEIKH_WAVE_CHARGE = 10;   // % of an ultimate: per kebab Math shushes, per Arabic Expert tuck (needs his buff), per cleared wave for each Wise Sheikh
         // Tech Savvy (Quad only): Cracka! opens a crack, the racecar is his ultimate
         const TECH_CRACK_CD = 600, TECH_CRACK_FRAMES = 300, TECH_CRACK_R = 40, TECH_FALL_CHANCE = 0.2, TECH_FALL_CHARGE = 8;
-        const TECH_ULT_RATE = 100 / (40 * 60), TECH_SETUP = 150, TECH_CAR_BONUS = 0.5;
+        const TECH_ULT_RATE = 100 / (30 * 60), TECH_SETUP = 150, TECH_CAR_BONUS = 0.5;
         // Roll Call (Quad only): "Hands on heads!" every 5 s (3 s of damage + 1 speed slower + shaking on up to 4 kebabs), ult = Desk Slam shockwave
-        const RC_HANDS_CD = 300, RC_HANDS_FRAMES = 180, RC_HANDS_TARGETS = 4, RC_HANDS_TICK = 30, RC_HANDS_DMG = 0.8, RC_SLOW = 1, RC_HANDS_CHARGE = 6, RC_ULT_RATE = 100 / (80 * 60);
-        const RC_WIND = 22, RC_SLAM_FRAMES = 34, RC_SLAM_R = GRID_SIZE * 3, RC_SLAM_PCT = 0.35, RC_SLAM_BOSS = 0.1;
+        const RC_HANDS_CD = 300, RC_HANDS_FRAMES = 180, RC_HANDS_TARGETS = 4, RC_HANDS_TICK = 30, RC_HANDS_DMG = 0.8, RC_SLOW = 1, RC_HANDS_CHARGE = 8, RC_ULT_RATE = 100 / (55 * 60);
+        const RC_WIND = 22, RC_SLAM_FRAMES = 40, RC_SLAM_R = Math.round(2 * GRID_SIZE * 0.8 * 3),   /* 3x the Wise Sheikh's ultimate range (2 tiles x 0.8) */ RC_SLAM_PCT = 0.35, RC_SLAM_BOSS = 0.1;
         function rcSlamR(age) { const k = Math.min(1, age / RC_SLAM_FRAMES); return RC_SLAM_R * (1 - (1 - k) * (1 - k)); }
         // a kebab under Hands on heads walks RC_SLOW slower (never slower than 30% of its normal speed, so slow kebabs do not freeze)
         function rcSpeed(sp) { return Math.max(sp * 0.3, sp - RC_SLOW); }
@@ -13190,9 +13208,10 @@ window.UDR_BG_ONLY=true;
                 {   // beard: thick on both sides of the jaw, joined by a thin strip along the chin (like the doodle), only on the face edge
                     const outer = [], inner = [], steps = 22;
                     for (let k = 0; k <= steps; k++) {
-                        const f = -0.22 + (Math.PI + 0.44) * (k / steps), c = Math.cos(f), sn = Math.sin(f);
-                        const w = 2.2 + 5.6 * c * c;
-                        outer.push([x + (HX + 1) * c, hcy + (HY + 1) * sn]); inner.push([x + (HX - w) * c, hcy + (HY - w * 0.9) * sn]);
+                        const f = -0.02 + (Math.PI + 0.04) * (k / steps), c = Math.cos(f), sn = Math.sin(f);
+                        const w = 2.2 + 5.6 * (Math.exp(-Math.pow(f - 0.42, 2) / 0.3) + Math.exp(-Math.pow(f - (Math.PI - 0.42), 2) / 0.3));   // thick patches sit lower on the cheeks
+                        const lift = 3.2 * Math.pow(Math.max(0, sn), 6);                                                                      // the chin strip is raised a bit
+                        outer.push([x + (HX + 1) * c, hcy + (HY + 2) * sn]); inner.push([x + (HX - w) * c, hcy + (HY - w * 0.9 - lift) * sn]);
                     }
                     ctx.beginPath(); outer.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]));
                     for (let i = inner.length - 1; i >= 0; i--) ctx.lineTo(inner[i][0], inner[i][1]);
@@ -13202,6 +13221,8 @@ window.UDR_BG_ONLY=true;
                 ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, hcy, HX, HY, 0, 0, Math.PI * 2); ctx.stroke();
             });
             drawTeacherEyes(tower, x - 6, y - 28, x + 6, y - 28, 2, '#000000');
+                ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 2; ctx.lineCap = 'round';   // straight eyebrows
+                ctx.beginPath(); ctx.moveTo(x - 10, y - 34); ctx.lineTo(x - 2.5, y - 34); ctx.moveTo(x + 2.5, y - 34); ctx.lineTo(x + 10, y - 34); ctx.stroke(); ctx.lineCap = 'butt';
             ctx.fillStyle = '#E3B98F'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
             const hand = (hx, hy) => { ctx.beginPath(); ctx.arc(hx, hy, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); };
             if (hh > 0) {                       // Hands on heads!: both hands rest on top of his head
@@ -13219,21 +13240,31 @@ window.UDR_BG_ONLY=true;
                 hand(x - 25, Math.min(hyy, y + 21)); hand(x + 25, Math.min(hyy, y + 21));
             }
         }
-        // the orange shockwave that rolls out of the desk
+        // the orange shockwave that flies out of the desk: 4 curved waves
         function drawRollSlam(tw) {
             const U = tw.slamU; if (!U || U.f <= RC_WIND) return;
-            const age = U.f - RC_WIND, R = rcSlamR(age), fade = Math.max(0, 1 - age / RC_SLAM_FRAMES), cx = tw.x - cameraOffset, cy = tw.y + 24;
+            const age = U.f - RC_WIND, R = rcSlamR(age), fade = Math.max(0, 1 - age / RC_SLAM_FRAMES), cx = tw.x - cameraOffset, cy = tw.y + 24, SQ = 0.62;
             ctx.save();
-            ctx.lineCap = 'round';
-            for (let k = 0; k < (lowFx() ? 1 : 3); k++) {
-                const rr = R - k * 16; if (rr <= 4) continue;
-                ctx.strokeStyle = 'rgba(255,' + (106 + k * 40) + ',0,' + (fade * (1 - k * 0.28)).toFixed(3) + ')';
-                ctx.lineWidth = 10 * fade + 2 - k * 2;
-                ctx.beginPath(); ctx.ellipse(cx, cy, rr, rr * 0.62, 0, 0, Math.PI * 2); ctx.stroke();
+            const trails = lowFx() ? 1 : 3, span = Math.PI * 0.19;   // each curve covers ~68 degrees of the circle (4 curves with small gaps)
+            for (let tr = trails - 1; tr >= 0; tr--) {
+                const rr = R - tr * 22; if (rr <= 6) continue;
+                const th = (22 * fade + 6) * (1 - tr * 0.25), al = fade * (1 - tr * 0.32);
+                for (let w = 0; w < 4; w++) {
+                    const mid = Math.PI / 4 + w * Math.PI / 2 + age * 0.004, a0 = mid - span, a1 = mid + span, N = 14, outer = [], inner = [];
+                    for (let k = 0; k <= N; k++) {
+                        const t = k / N, a = a0 + (a1 - a0) * t, thick = th * Math.sin(Math.PI * t) + 0.6, ro = rr, ri = Math.max(0, rr - thick);
+                        outer.push([cx + Math.cos(a) * ro, cy + Math.sin(a) * ro * SQ]); inner.push([cx + Math.cos(a) * ri, cy + Math.sin(a) * ri * SQ]);
+                    }
+                    ctx.beginPath(); outer.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]));
+                    for (let i = inner.length - 1; i >= 0; i--) ctx.lineTo(inner[i][0], inner[i][1]);
+                    ctx.closePath();
+                    ctx.fillStyle = 'rgba(255,' + (106 + tr * 45) + ',0,' + (al * 0.9).toFixed(3) + ')'; ctx.fill();
+                    if (tr === 0) { ctx.strokeStyle = 'rgba(255,235,190,' + (al * 0.9).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); outer.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); }
+                }
             }
-            if (!lowFx()) {   // dust flying out of the desk
-                ctx.fillStyle = 'rgba(255,200,120,' + (fade * 0.8).toFixed(3) + ')';
-                for (let i = 0; i < 14; i++) { const a = i * 0.449 + 0.3, rr = R * (0.55 + (i % 4) * 0.12); ctx.beginPath(); ctx.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.62 - age * 0.5, 2.4 * fade + 0.6, 0, Math.PI * 2); ctx.fill(); }
+            if (!lowFx() && age < 14) {   // a puff of dust where the desk hit the ground
+                ctx.fillStyle = 'rgba(255,210,150,' + ((1 - age / 14) * 0.7).toFixed(3) + ')';
+                for (let i = 0; i < 8; i++) { const a = i * 0.785 + 0.3, d = 10 + age * 3.2; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d * SQ, 4 - age * 0.2, 0, Math.PI * 2); ctx.fill(); }
             }
             ctx.restore();
         }
@@ -14048,7 +14079,7 @@ window.UDR_BG_ONLY=true;
                 this.shebabCharge = 0;
                 this.shebabMax = 100;
                 this.bobOffset = Math.random() * Math.PI * 2;
-                this.hp = (type === 'sheikh' ? 10 : ((type === 'tuff' || type === 'boys') ? 20 : (type === 'math' ? 125 : (type === 'arabic' ? 12 : (type === 'tech' ? 10 : (type === 'roll' ? 12 : 8)))))) * (game.teamUp ? TEAM_MULT : (game.vs ? 2 : 1));
+                this.hp = (type === 'sheikh' ? 10 : ((type === 'tuff' || type === 'boys') ? 20 : (type === 'math' ? 125 : (type === 'arabic' ? 12 : (type === 'tech' ? 14 : (type === 'roll' ? 20 : 8)))))) * (game.teamUp ? TEAM_MULT : (game.vs ? 2 : 1));
                 this.maxHp = this.hp;
                 this.pl = 'p1';   // which player placed this teacher (online modes)
                 this.onTrack = false;
@@ -16969,6 +17000,8 @@ window.UDR_BG_ONLY=true;
         function testUnlockTech() {
             game.techUnlocked = true;
             document.getElementById('techBtn').style.display = 'block';
+        }
+        function testUnlockRoll() {
             game.rollUnlocked = true;
             document.getElementById('rollBtn').style.display = 'block';
         }

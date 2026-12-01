@@ -2165,6 +2165,19 @@
             gap: 12px;
         }
 
+        /* ===== MORE TEACHERS PICKER ===== */
+        .cap-modal { z-index: 9100; }
+        .cap-modal .confirm-content { max-width: 520px; width: calc(100% - 28px); max-height: 92vh; overflow-y: auto; padding: 26px 22px; }
+        .cap-sub { color: #cfe8cf; font-size: 14px; margin-bottom: 14px; }
+        .cap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .cap-card { border: 3px solid rgba(255,255,255,.25); border-radius: 14px; padding: 10px 8px; background: rgba(255,255,255,.06); color: #fff; cursor: pointer; font-family: inherit; text-align: center; }
+        .cap-card:hover { border-color: #FFD700; }
+        .cap-card.on { border-color: #64FF64; background: rgba(100,255,100,.16); }
+        .cap-card.off { opacity: .4; cursor: not-allowed; }
+        .cap-card .cn { font-weight: 800; font-size: 14px; display: block; }
+        .cap-card .cc { font-size: 13px; color: #FFD700; display: block; margin-top: 3px; }
+        .cap-count { color: #FFD700; font-weight: 800; margin-bottom: 12px; font-size: 15px; }
+
         /* ===== DAILY REWARD ===== */
         .daily-corner-btn { color: #FF9AD5 !important; border-color: #FF9AD5 !important; }
         .daily-corner-btn:hover { background: #FF9AD5 !important; color: #111 !important; }
@@ -3100,7 +3113,7 @@
 <body>
     <!-- VERSION TAG - keep in sync with the desktop app's package.json
          "version" field every time the game is updated -->
-    <div id="versionTag">v1.0.67 Release</div>
+    <div id="versionTag">v1.0.42 Release</div>
 
     <!-- PWA UPDATE BANNER -->
     <div id="updatingOverlay"><div class="up-title">UPDATING</div><div class="up-spin"></div>
@@ -3227,6 +3240,38 @@
         <div class="updates-content">
             <h2>📜 Update Log</h2>
             <div class="update-list">
+                <div class="update-entry">
+                    <div class="update-date">December 2, 2026</div>
+                    <ul>
+                        <li><b>📋 Roll Call</b>'s <b>Desk Slam</b> is now <b>4 curved waves</b> that fly out of the desk, reaching <b>3 times the Wise Sheikh's ultimate range</b> (about 4.8 tiles, it was 3).</li>
+                        <li>CHANGED: the ultimates of <b>🔧 Tech Savvy</b> and <b>📋 Roll Call</b> fill up faster. Tech Savvy's now fills by itself in about <b>30 seconds</b> (was 40). Roll Call's fills in about <b>55 seconds</b> (was 80) and gets <b>8%</b> (was 6%) every time he uses Hands on heads!.</li>
+                        <li>CHANGED: more health for the Quad teachers. <b>📋 Roll Call</b> now has <b>20</b> health (was 12) and <b>🔧 Tech Savvy</b> has <b>14</b> (was 10). Teachers already in saved battles get the extra health too.</li>
+                        <li><b>Test Mode</b> now unlocks <b>📋 Roll Call</b> for free like the other teachers, and the Test panel has an <b>Unlock Roll Call</b> button.</li>
+                        <li><b>📋 Roll Call</b> now has straight <b>eyebrows</b>. The beard patches on the sides of his face sit a little lower and the beard line near his chin is raised a little.</li>
+                    </ul>
+                </div>
+                <div class="update-entry">
+                    <div class="update-date">December 1, 2026</div>
+                    <ul>
+                        <li>NEW: <b>📋 Roll Call</b>'s look: a plain <b>white t-shirt</b>, a big round face with big cheeks, <b>black Minecraft-Steve-style hair</b>, and a <b>beard</b> that stays on his face: thick on both sides of his jaw and joined by a thin line along his chin. </li>
+                    </ul>
+                </div>
+                <div class="update-entry">
+                    <div class="update-date">November 30, 2026</div>
+                    <ul>
+                        <li>NEW teacher on <b>The Quad</b>: <b>📋 Roll Call</b>. A round-bodied teacher. His attack <b>Hands on heads!</b> makes up to 4 kebabs near him take damage over 3 seconds, walk slower and shake. His ultimate <b>Desk Slam</b> sends a shockwave out that damages every kebab it passes. His attack colour is orange. He is also in the main menu background battle.</li>
+                        <li>He is hired in the shop (Quad, solo only) and shows up in the <b>More Teachers</b> picker. Old saved battles get him too.</li>
+                    </ul>
+                </div>
+                <div class="update-entry">
+                    <div class="update-date">November 29, 2026</div>
+                    <ul>
+                        <li>FIXED: the <b>opening intro</b> sometimes glitched, skipped by itself, or had no sound. Clicks and key presses in the first moments of loading (and Shift, Ctrl, Alt, Tab and other shortcut keys) no longer skip it, and the intro sounds are now only played once the browser has unlocked sound. Before that they used to pile up and burst out all at once, or never play. Clicking or pressing a key after the first moment still skips the intro.</li>
+                        <li>CHANGED: the shop's <b>🏫 More Teachers</b> upgrade (solo battles) no longer gives +3 Wise Sheikhs. Now you <b>pick teachers</b> and each one you pick can place <b>+1 more</b>: the 1st time you buy it you pick <b>3</b> teachers, the 2nd time <b>4</b>, the 3rd time <b>5</b> (only teachers you have hired and can place on that map). You can now buy it <b>3 times</b> (was 2). Works in saved battles too (a saved +3 Wise Sheikhs is kept). Team Up and VS keep the old +3.</li>
+                        <li>IMPROVED: if a song ever fails to decode, the game now retries more times and the warning now says why (file size, whether the browser can play mp3). The big All You Need to Know song's memory is also freed before other songs load, which helps on slower computers.</li>
+                        <li>FIXED: the <b>main menu music</b> now starts straight away when you come back to the menu from a battle (it used to wait about 5 seconds in silence). It also starts right when the opening intro ends.</li>
+                    </ul>
+                </div>
                 <div class="update-entry">
                     <div class="update-date">November 28, 2026</div>
                     <ul>
@@ -4120,6 +4165,7 @@
             <button class="test-btn" onclick="testUnlockAngry()">Unlock Angry Teacher</button>
             <button class="test-btn" onclick="testUnlockArabic()">Unlock Arabic Expert</button>
             <button class="test-btn" onclick="testUnlockTech()">Unlock Tech Savvy</button>
+            <button class="test-btn" onclick="testUnlockRoll()">Unlock Roll Call</button>
             <button class="test-btn" onclick="testUnlockUpgrades()">Unlock All Upgrades</button>
             <button class="test-btn" onclick="testFullHeal()">Full Heal School</button>
         </div>
@@ -4446,6 +4492,20 @@
         </div>
     </div>
 
+    <!-- MORE TEACHERS PICKER (shop upgrade: pick teachers, each can place one more) -->
+    <div class="confirm-modal cap-modal" id="capPickModal">
+        <div class="confirm-content">
+            <h2>🏫 More Teachers</h2>
+            <p class="cap-sub" id="capPickSub"></p>
+            <div class="cap-grid" id="capPickGrid"></div>
+            <div class="cap-count" id="capPickCount"></div>
+            <div class="confirm-buttons">
+                <button class="confirm-btn confirm-yes" id="capPickYes">Confirm</button>
+                <button class="confirm-btn confirm-no" id="capPickNo">Cancel</button>
+            </div>
+        </div>
+    </div>
+
     <!-- CONTINUE BATTLE MODAL -->
     <!-- MAP SELECT -->
     <div class="map-modal" id="mapSelectModal">
@@ -4622,6 +4682,11 @@
                         <canvas class="tb-img" id="techImg" width="112" height="112"></canvas>
                         <div class="tower-cost" id="techCost">Cost: 380 🪙</div>
                     </button>
+                    <button class="tower-button" id="rollBtn" data-type="roll" onpointerdown="dragStart(event, 'roll')" style="display: none;">
+                        <div class="tb-name">Roll Call</div>
+                        <canvas class="tb-img" id="rollImg" width="112" height="112"></canvas>
+                        <div class="tower-cost" id="rollCost">Cost: 400 🪙</div>
+                    </button>
                     <button class="tower-button" id="boysBtn" data-type="boys" onpointerdown="dragStart(event, 'boys')" style="display: none; border-color: #FF3DB8;">
                         <div class="tb-name">BOYS</div>
                         <canvas class="tb-img" id="boysImg" width="112" height="112"></canvas>
@@ -4786,6 +4851,7 @@
             game.damageMultiplier = saved.damageMultiplier || 1;
             game.attackSpeedMultiplier = saved.attackSpeedMultiplier || 1;
             game.towerCapBonus = saved.towerCapBonus || 0;
+            game.capPicks = saved.capPicks || {};      // (older saves: their +3 Wise Sheikhs stays in towerCapBonus, so nothing is lost)
             game.freeTeachersLeft = saved.freeTeachersLeft || 0;
             game.shopsOpened = saved.shopsOpened || Math.floor(saved.wave / 15);
             // PATH1/2/3 endpoints and WORLD_COLS are runtime mutations that
@@ -4804,8 +4870,13 @@
             game.towers = [];
             (saved.towers || []).forEach(t => {
                 const tower = new Tower(t.col, t.row, t.type);
+                const newMax = tower.maxHp;
                 tower.hp = t.hp;
                 tower.maxHp = t.maxHp;
+                if ((t.type === 'tech' || t.type === 'roll') && t.maxHp < newMax) {   // new, higher health also applies to teachers in saved battles
+                    tower.hp = Math.min(newMax, t.hp + (newMax - t.maxHp));
+                    tower.maxHp = newMax;
+                }
                 game.towers.push(tower);
             });
 
@@ -4819,6 +4890,10 @@
             if (saved.arabicUnlocked) {
                 game.arabicUnlocked = true;
                 document.getElementById('arabicBtn').style.display = 'block';
+            }
+            if (saved.rollUnlocked) {
+                game.rollUnlocked = true;
+                document.getElementById('rollBtn').style.display = 'block';
             }
             if (saved.techUnlocked) {
                 game.techUnlocked = true;
@@ -4837,6 +4912,14 @@
                 game.arabicUnlocked = false;
                 document.getElementById('arabicBtn').style.display = 'none';
                 showToast('🪑 The Arabic Expert now only works on The Quad. He left this battle and you got ' + refund + ' 🪙 back.', 6000);
+            }
+            if (game.mapId !== 'quad' && !game.testMode && (saved.rollUnlocked || game.towers.some(t => t.type === 'roll'))) {   // Roll Call is Quad only too
+                const goneR = game.towers.filter(t => t.type === 'roll').length;
+                game.towers = game.towers.filter(t => t.type !== 'roll');
+                const refundR = (saved.rollUnlocked ? SHOP_PRICES.roll : 0) + goneR * getRollCost();
+                if (!game.testMode) game.sentrals += refundR;
+                game.rollUnlocked = false;
+                document.getElementById('rollBtn').style.display = 'none';
             }
             if (game.mapId !== 'quad' && !game.testMode && (saved.techUnlocked || game.towers.some(t => t.type === 'tech'))) {   // Tech Savvy is Quad only too
                 const goneT = game.towers.filter(t => t.type === 'tech').length;
@@ -4924,6 +5007,7 @@
                         damageMultiplier: game.damageMultiplier,
                         attackSpeedMultiplier: game.attackSpeedMultiplier,
                         towerCapBonus: game.towerCapBonus,
+                        capPicks: game.capPicks || {},
                         triTrackActive: game.triTrackActive,
                         mapId: game.mapId,
                         big: MAP_BIG,
@@ -4935,6 +5019,7 @@
                         mathUnlocked: game.mathUnlocked,
                         arabicUnlocked: !!game.arabicUnlocked,
                         techUnlocked: !!game.techUnlocked,
+                        rollUnlocked: !!game.rollUnlocked,
                         towers: game.towers.map(t => ({ col: t.col, row: t.row, type: t.type, hp: t.hp, maxHp: t.maxHp })),
                         savedAt: new Date().toISOString()
                     };
@@ -5003,6 +5088,8 @@
                 document.getElementById('arabicBtn').style.display = 'block';
                 game.techUnlocked = true;
                 document.getElementById('techBtn').style.display = 'block';
+                game.rollUnlocked = true;
+                document.getElementById('rollBtn').style.display = 'block';
                 updateQuitBtnVisibility();
 
                 updateCurrentAccount(acc => {
@@ -5046,7 +5133,7 @@
         // Keep this in sync with the most recent changelog entry's date
         // every time the game updates - shown on the main menu, and turns
         // red for the rest of that same calendar day.
-        const LAST_UPDATE_DATE = '2026-11-28';
+        const LAST_UPDATE_DATE = '2026-12-02';
 
         function updateLastUpdateDateDisplay() {
             const el = document.getElementById('lastUpdateDate');
@@ -7884,18 +7971,18 @@
 
             // ---------------------------------------------------------- TEACHERS
             { id: 'compare', group: 'teachers', icon: '📋', title: 'All Teachers at a Glance', html: () =>
-                gTbl(['', '🧑‍🏫 Wise Sheikh', '👩‍🏫 Angry Teacher', '📐 Mathematician', '🪑 Arabic Expert', '🔧 Tech Savvy'], [
-                    ['How you get them', 'Available from the start', 'Hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.angry + ' 🪙', 'Hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.math + ' 🪙', '<b>The Quad only</b>: hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.arabic + ' 🪙', '<b>The Quad only</b>: hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.tech + ' 🪙'],
-                    ['Cost to place', 'First 2 free, then about 65 + 2.6 per wave (max 163)', 'about 150 + 3 per wave (no max)', getMathCost() + ' 🪙 each (flat)', getArabicCost() + ' 🪙 each (flat)', getTechCost() + ' 🪙 each (flat, max 5)'],
-                    ['Health', '10', '8', '125', '12', '10'],
-                    ['Range', '2 tiles', '2 tiles (no throwing)', '2 tiles', '2 tiles (no throwing)', '3 tiles (no throwing)'],
-                    ['Main attack', 'Throws Arabic letters (upright sentences with Long Shebab, 1 per second): 25 damage, 2 per second', 'None. Marks 1 kebab every 5 s so it takes 2.5× damage', 'None. "Shhhh!" every 6 s: 100 damage and knockback to 3 kebabs', 'None. "Tuck your chair in, sit on the floor!" every 8 s: 2 kebabs sink half into the floor for 3 s and cannot move', 'None. "Cracka!" every ~3 s: a crack opens in the ground for 5 s and each kebab that walks over it has a 1 in 5 chance to fall in and be defeated'],
-                    ['Ultimate', '🔥 SHEBAB: blast around him for 30% of each kebab\'s current health', '🔥 BOYS: 6 spinning pink circles', 'Random: 📐 Algebra Swarm or 📏 Beam Pull', 'None (🪪 Uniform Check with the buff)', '🏎️ Racecar: a CO2 racecar hits the kebab nearest the school for 50% of its health'],
-                    ['Buff (1000 💚 each)', '📜 Long Shebab: sentences that hit 3 times', '📣 Whistle: replaces BOYS! (blasts the 3 kebabs nearest the school)', '🎯 Area Strike: replaces Algebra Swarm', '🪪 Uniform Check: gives him an ultimate', '- (no buff yet)'],
-                    ['Ultimate charges by', 'Killing blows (+20% each) and +10% every wave you clear', 'Marking a kebab with Negative (+20% each)', 'Time (about 17 seconds) and each kebab he shushes (+2%)', '- (with the buff: time, about 75 seconds, and +5% every time he tucks)', 'Time (about 40 seconds) and +8% every time a kebab falls in a crack'],
-                    ['Best at', 'Steady damage and finishing kebabs', 'Boosting everyone else\'s damage', 'Slowing kebabs and tanking hits', 'Freezing the leaders so everyone else can hit them', 'Removing the leaders (falls and racecars)']
+                gTbl(['', '🧑‍🏫 Wise Sheikh', '👩‍🏫 Angry Teacher', '📐 Mathematician', '🪑 Arabic Expert', '🔧 Tech Savvy', '📋 Roll Call'], [
+                    ['How you get them', 'Available from the start', 'Hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.angry + ' 🪙', 'Hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.math + ' 🪙', '<b>The Quad only</b>: hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.arabic + ' 🪙', '<b>The Quad only</b>: hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.tech + ' 🪙', '<b>The Quad only</b>: hire in the shop (any shop from the 1st, wave 15) for ' + SHOP_PRICES.roll + ' 🪙'],
+                    ['Cost to place', 'First 2 free, then about 65 + 2.6 per wave (max 163)', 'about 150 + 3 per wave (no max)', getMathCost() + ' 🪙 each (flat)', getArabicCost() + ' 🪙 each (flat)', getTechCost() + ' 🪙 each (flat, max 5)', getRollCost() + ' 🪙 each (flat, max 5)'],
+                    ['Health', '10', '8', '125', '12', '14', '20'],
+                    ['Range', '2 tiles', '2 tiles (no throwing)', '2 tiles', '2 tiles (no throwing)', '3 tiles (no throwing)', '3 tiles (no throwing)'],
+                    ['Main attack', 'Throws Arabic letters (upright sentences with Long Shebab, 1 per second): 25 damage, 2 per second', 'None. Marks 1 kebab every 5 s so it takes 2.5× damage', 'None. "Shhhh!" every 6 s: 100 damage and knockback to 3 kebabs', 'None. "Tuck your chair in, sit on the floor!" every 8 s: 2 kebabs sink half into the floor for 3 s and cannot move', 'None. "Cracka!" every ~3 s: a crack opens in the ground for 5 s and each kebab that walks over it has a 1 in 5 chance to fall in and be defeated', 'None. "Hands on heads!" every 5 s: 4 kebabs take damage over 3 s, walk slower and shake'],
+                    ['Ultimate', '🔥 SHEBAB: blast around him for 30% of each kebab\'s current health', '🔥 BOYS: 6 spinning pink circles', 'Random: 📐 Algebra Swarm or 📏 Beam Pull', 'None (🪪 Uniform Check with the buff)', '🏎️ Racecar: a CO2 racecar hits the kebab nearest the school for 50% of its health', '💥 Desk Slam: 4 curved waves fly out (3x the Wise Sheikh\'s ultimate range) and hit every kebab for 35% of its current health'],
+                    ['Buff (1000 💚 each)', '📜 Long Shebab: sentences that hit 3 times', '📣 Whistle: replaces BOYS! (blasts the 3 kebabs nearest the school)', '🎯 Area Strike: replaces Algebra Swarm', '🪪 Uniform Check: gives him an ultimate', '- (no buff yet)', '- (no buff yet)'],
+                    ['Ultimate charges by', 'Killing blows (+20% each) and +10% every wave you clear', 'Marking a kebab with Negative (+20% each)', 'Time (about 17 seconds) and each kebab he shushes (+2%)', '- (with the buff: time, about 75 seconds, and +5% every time he tucks)', 'Time (about 30 seconds) and +8% every time a kebab falls in a crack', 'Time (about 55 seconds) and +8% every Hands on heads!'],
+                    ['Best at', 'Steady damage and finishing kebabs', 'Boosting everyone else\'s damage', 'Slowing kebabs and tanking hits', 'Freezing the leaders so everyone else can hit them', 'Removing the leaders (falls and racecars)', 'Slowing and softening the leaders, then big shockwaves']
                 ]) +
-                gTip('Each teacher has its own cap: up to <b>' + BASE_TOWER_CAP + ' Wise Sheikhs</b> (' + (BASE_TOWER_CAP + 6) + ' with both "More Teachers"), <b>5 Angry Teachers</b>, <b>7 Mathematicians</b>, <b>7 Arabic Experts</b> and <b>5 Tech Savvys</b>.') },
+                gTip('Each teacher has its own cap: up to <b>' + BASE_TOWER_CAP + ' Wise Sheikhs</b>, <b>5 Angry Teachers</b>, <b>7 Mathematicians</b>, <b>7 Arabic Experts</b>, <b>5 Tech Savvys</b> and <b>5 Roll Calls</b>. The shop\'s <b>More Teachers</b> lets you pick teachers and raise each one\'s cap by <b>1</b>.') },
 
             { id: 'sheikh', group: 'teachers', icon: '🧑‍🏫', title: 'Wise Sheikh', html: () =>
                 gStats([['Health', '10'], ['Damage', '25 per throw'], ['Fire rate', '2 per second'], ['Range', '2 tiles (160 px)'], ['Ult range', '1.6 tiles']]) +
@@ -8012,7 +8099,7 @@
                 gTip('Place him next to your Wise Sheikhs near a corner where kebabs are about to escape.') },
 
             { id: 'tech', group: 'teachers', icon: '🔧', title: 'Tech Savvy', html: () =>
-                gStats([['Health', '10'], ['Range', '3 tiles'], ['Attack', 'Cracka!'], ['Crack cooldown', '10 s'], ['Crack stays open', '5 s'], ['Ultimate', 'Racecar'], ['Limit', '5']]) +
+                gStats([['Health', '14'], ['Range', '3 tiles'], ['Attack', 'Cracka!'], ['Crack cooldown', '10 s'], ['Crack stays open', '5 s'], ['Ultimate', 'Racecar'], ['Limit', '5']]) +
                 '<p>A young teacher in a <b>black shirt</b> with <b>light skin</b>, a <b>thick black hair frame</b> around his face, a <b>moustache</b> and a <b>faded beard</b>, with a moustache that leaves a gap above it and only joins it at the ends, that climbs up the sides of his face in two triangles (like the Wise Sheikh\'s) and is flat at the bottom. He only teaches on <b>The Quad</b>.</p>' +
                 '<h4>Cracka! (his attack)</h4>' +
                 gList([
@@ -8023,7 +8110,7 @@
                 ]) +
                 '<h4>🏎️ Racecar (his ultimate, no voice line)</h4>' +
                 gList([
-                    'It fills by itself (about <b>40 seconds</b>) and with every kebab that falls in a crack. When he glows, <b>click him</b>. If there is no kebab to chase, the click does nothing and the ultimate stays ready.',
+                    'It fills by itself (about <b>30 seconds</b>) and with every kebab that falls in a crack. When he glows, <b>click him</b>. If there is no kebab to chase, the click does nothing and the ultimate stays ready.',
                     'He crouches and <b>sets up a little wooden CO2 racecar for 2.5 seconds</b> (a bar fills beside him). During that time his ultimate does not charge.',
                     'Then the car drives straight at the <b>kebab nearest the school</b>, going <b>0.5 faster than that kebab</b>. It <b>explodes on it for 50% of its health</b>. A kebab that is below half health is defeated. Boss kebabs lose 20% instead.',
                     '<b>Two cars never chase the same kebab.</b> If another car already has the closest one, the new car goes for the next closest.',
@@ -8036,6 +8123,28 @@
                     'Skin: <b>Safety Glasses</b> (' + SKIN_PRICE_SPORTY + ' 💚 in the main menu shop) gives him clear white-framed safety glasses. See ' + gLink('skins', 'Skins') + '.'
                 ]) +
                 gTip('Cracks work best right where the track bends, because kebabs stack up and each one rolls its own chance.') },
+
+            { id: 'roll', group: 'teachers', icon: '📋', title: 'Roll Call', html: () =>
+                gStats([['Health', '20'], ['Range', '3 tiles'], ['Attack', 'Hands on heads!'], ['Attack cooldown', '5 s'], ['Ultimate', 'Desk Slam'], ['Limit', '5']]) +
+                '<p>A teacher with a <b>big round body</b> (a bit bigger than the Mathematician), a plain <b>white t-shirt</b>, a big round face with <b>big cheeks</b>, <b>straight eyebrows</b>, <b>black Minecraft-Steve-style hair</b> (thin flat top and short square sides) and a <b>beard</b> that stays on his face: thick on both sides of his jaw and joined by a thin line along his chin. His attack colour is <b>orange</b>.</p>' +
+                '<h4>Hands on heads! (his attack)</h4>' +
+                gList([
+                    'Every <b>5 seconds</b>, if kebabs are within <b>3 tiles</b>, he shouts <b>"Hands on heads!"</b>. The <b>4 kebabs closest to the school</b> in range put their hands on their heads for <b>3 seconds</b>.',
+                    'While they do, they <b>shake</b>, take <b>damage over time</b> (about <b>' + Math.round(25 * RC_HANDS_DMG * 6) + '</b> in total) and walk <b>1 speed slower</b> (never below 30% of their speed).',
+                    'Each time he does it, his ultimate fills a little.'
+                ]) +
+                '<h4>Desk Slam (his ultimate)</h4>' +
+                gList([
+                    'It fills in about <b>55 seconds</b> by itself, plus <b>' + RC_HANDS_CHARGE + '%</b> every time he uses Hands on heads. When he glows, <b>click him</b>.',
+                    'He lifts a desk and <b>slams it down</b>: <b>4 curved waves</b> fly out of the desk, reaching <b>3 times the Wise Sheikh\'s ultimate range</b> (about <b>4.8 tiles</b>), and hit every kebab they pass for <b>35% of its current health</b> (bosses take <b>10% of their max health</b>).',
+                    'If there are no kebabs on the map, the click does nothing and the ultimate stays ready.'
+                ]) +
+                '<h4>How to get him</h4>' +
+                gList([
+                    '<b>Quad only</b>: hire him in the shop for <b>' + SHOP_PRICES.roll + ' 🪙</b> (available from the first shop at wave 15). Then each one you place costs <b>' + getRollCost() + ' 🪙</b>, up to <b>5</b>.',
+                    'On the School Grounds and in Team Up / VS his shop row is locked. Old saved battles outside the Quad lose him and you get the coins back.'
+                ]) +
+                gTip('Put him where kebabs bunch up: Hands on heads! slows the leaders so the rest of your teachers get more hits.') },
 
             { id: 'tuff', group: 'teachers', icon: '🔴', title: 'Tuff Sheikh (Admin)', html: () =>
                 gStats([['Who can use him', 'The admin account only'], ['Health', '20'], ['Attack', 'None'], ['Cost', 'FREE'], ['Limit', '3'], ['Ultimate', 'Fills by itself']]) +
@@ -8074,7 +8183,7 @@
                 gList([
                     '<b>Click</b> a teacher in the right panel (the picture with the name above and the cost below) and they stick to your mouse; letting go does not place them. The tile under them lights up <b>yellow</b>; <b>click the map</b> and they drop onto it with a bounce. <b>Click the teacher panel</b> (or press Esc / right-click) to put them back. With lots of teachers unlocked the teacher panel <b>scrolls</b> (mouse wheel). Holding and dragging onto the map and letting go works too. A tile holds one teacher.',
                     'You can place teachers <b>on the track</b> but a teacher on the track gets hurt by passing kebabs (see ' + gLink('health', 'Teacher Health') + ').',
-                    'The caps are <b>' + BASE_TOWER_CAP + ' Wise Sheikhs</b>, <b>5 Angry Teachers</b>, <b>7 Mathematicians</b>, <b>7 Arabic Experts</b> and <b>5 Tech Savvys</b>. The shop\'s <b>🏫 More Teachers</b> adds <b>+3 Wise Sheikhs</b> per purchase and can be bought twice, so you can have up to <b>' + (BASE_TOWER_CAP + 6) + ' Wise Sheikhs</b>.',
+                    'The caps are <b>' + BASE_TOWER_CAP + ' Wise Sheikhs</b>, <b>5 Angry Teachers</b>, <b>7 Mathematicians</b>, <b>7 Arabic Experts</b>, <b>5 Tech Savvys</b> and <b>5 Roll Calls</b>. The shop\'s <b>🏫 More Teachers</b> lets you <b>pick teachers</b> and raise each picked teacher\'s cap by <b>+1</b>. You can buy it <b>3 times</b>: the 1st time you pick <b>3</b> teachers, the 2nd time <b>4</b>, the 3rd time <b>5</b> (only teachers you have hired and can place on that map). Example: pick Wise Sheikh, Angry Teacher and Mathematician and you can place one more of each.',
                     'Teacher buttons are greyed out if you cannot afford them or you are at the cap.',
                     'Removing a teacher frees up a slot but gives <b>no refund</b>, so placing a new one costs coins again.'
                 ]) },
@@ -8327,8 +8436,9 @@
                     ['👩‍🏫 Angry Teacher', 'Unlocks Angry Teacher in the right panel (wave 15+, any shop)', SHOP_PRICES.angry + ' 🪙 (flat)'],
                     ['📐 Mathematician', 'Unlocks Mathematician (first shop, wave 15+). Each one you place then costs ' + getMathCost() + ' 🪙', SHOP_PRICES.math + ' 🪙 (flat)'],
                     ['🪑 Arabic Expert', 'Unlocks Arabic Expert (The Quad only, wave 15+, any shop). Each one you place then costs ' + getArabicCost() + ' 🪙', SHOP_PRICES.arabic + ' 🪙 (flat)'],
+                    ['📋 Roll Call', 'Unlocks Roll Call (The Quad only, wave 15+, any shop). Each one you place then costs ' + getRollCost() + ' 🪙', SHOP_PRICES.roll + ' 🪙 (flat)'],
                     ['🔧 Tech Savvy', 'Unlocks Tech Savvy (The Quad only, wave 15+, any shop). Each one you place then costs ' + getTechCost() + ' 🪙', SHOP_PRICES.tech + ' 🪙 (flat)'],
-                    ['🏫 More Teachers', '<b>+3 max Wise Sheikhs</b> (' + BASE_TOWER_CAP + ' → ' + (BASE_TOWER_CAP + 3) + ' → ' + (BASE_TOWER_CAP + 6) + ')', SHOP_PRICES.cap + ' 🪙 the first time, ' + (SHOP_PRICES.cap + SHOP_PRICES.capStep) + ' 🪙 the second (× shop multiplier)']
+                    ['🏫 More Teachers', '<b>Pick 3 teachers</b> (4 the 2nd time, 5 the 3rd): each picked teacher can place <b>+1 more</b>. Buy it up to 3 times', SHOP_PRICES.cap + ' 🪙 the first time, ' + (SHOP_PRICES.cap + SHOP_PRICES.capStep) + ' 🪙 the second, ' + (SHOP_PRICES.cap + 2 * SHOP_PRICES.capStep) + ' 🪙 the third (× shop multiplier)']
                 ]) +
                 gList([
                     'The two teacher unlock prices do <b>not</b> go up with the shop multiplier. More Teachers does.',
@@ -8340,10 +8450,10 @@
                 const rows = [];
                 for (let n = 1; n <= 8; n++) {
                     const m = 1 + 0.5 * (n - 1);
-                    rows.push(['#' + n + ' (wave ' + (n * 15) + ')', 'x' + m.toFixed(1), Math.round(SHOP_PRICES.upgrade * m), Math.round(SHOP_PRICES.medic * m), Math.round(SHOP_PRICES.mega * m), Math.round(SHOP_PRICES.cap * m), Math.round((SHOP_PRICES.cap + SHOP_PRICES.capStep) * m)]);
+                    rows.push(['#' + n + ' (wave ' + (n * 15) + ')', 'x' + m.toFixed(1), Math.round(SHOP_PRICES.upgrade * m), Math.round(SHOP_PRICES.medic * m), Math.round(SHOP_PRICES.mega * m), Math.round(SHOP_PRICES.cap * m), Math.round((SHOP_PRICES.cap + SHOP_PRICES.capStep) * m), Math.round((SHOP_PRICES.cap + 2 * SHOP_PRICES.capStep) * m)]);
                 }
                 return '<p>The price multiplier is <b>1 + 0.5 per shop already reached</b>:</p>' +
-                    gTbl(['Shop', 'Multiplier', 'Damage / Speed / Health', '🩺 Medic', 'Mega upgrades', 'More Teachers #1', 'More Teachers #2'], rows) +
+                    gTbl(['Shop', 'Multiplier', 'Damage / Speed / Health', '🩺 Medic', 'Mega upgrades', 'More Teachers #1', 'More Teachers #2', 'More Teachers #3'], rows) +
                     gTip('Teacher unlocks stay at ' + SHOP_PRICES.angry + ' / ' + SHOP_PRICES.math + ' forever. Hiring a teacher is one of the cheapest things you can buy in a late shop.');
             } },
 
@@ -8732,7 +8842,7 @@
 
             { id: 'versions', group: 'more', icon: '📜', title: 'Versions, Updates & Desktop App', html: () =>
                 gList([
-                    'The version is shown at the top left (like <b>v1.0.67 Release</b>). <b>Release</b> means the official published version; <b>Alpha</b> would mean a draft that is not published yet.',
+                    'The version is shown at the top left (like <b>v1.0.42 Release</b>). <b>Release</b> means the official published version; <b>Alpha</b> would mean a draft that is not published yet.',
                     '<b>📜 Updates</b> in the main menu is the full update log. The date under it shows when the game was last updated (highlighted red if it was today).',
                     '<b>The main menu</b>: a big <b>▶ PLAY</b> button, then cards for <b>Test Mode</b> (with the Developer Mode switch inside), <b>Online Mode</b> (WIP) and <b>Updates</b>, with <b>Credits</b> underneath. <b>Sign Up / Log In</b>, <b>🎁 Daily</b> and <b>Shop</b> sit along the top right (Settings, Inbox and Chat are inside the account menu) and <b>All You Need to Know</b> is bottom right. Behind it, teachers fight kebabs on the green field map with hills (turn the movement off with <b>Animated menu background</b> in Settings). The colours follow your theme.',
                     'Inside a battle, the <b>❓ How to Play</b> button (bottom right) offers <b>Guide Mode</b>. See the ' + gLink('guidemode', 'Guide Mode') + ' page. There is no pop-up in the menu any more.',
@@ -8780,6 +8890,7 @@
                     ['Why does my kebab have a red Negative label?', 'Angry Teacher marked it: it takes 2.5× damage.'],
                     ['Can I get my coins back for a removed teacher?', 'No.'],
                                         ['Can I skip the cutscenes?', 'Yes: the only cutscene left in a normal battle is the one when your school falls. Click or press any key to skip it, or turn on <b>Skip losing cutscene</b> in Settings.'],
+                    ['No sound during the intro on a fresh visit.', 'Browsers keep sound locked until you click or press a key on the page. The intro stays silent until then; after your first click sound works everywhere (and the menu music starts).'],
                     ['The game is lagging.', 'Settings → Graphics quality: Low, or leave Auto low-effects and Fast teacher drawing on.'],
                     ['The game paused itself?', 'The shop being open or pressing P / Esc pauses it. With background play on it keeps running when you tab out.'],
                     ['How do I change the look?', 'Settings → Theme.'],
@@ -9701,10 +9812,16 @@
                     const bytes = new Uint8Array(bin.length);
                     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
                     // (a copy of the bytes each try; one retry in case the browser's decoder was busy or just woke up)
+                    // (diagnostics for the warning: how big the data is, what it starts with, and whether this browser can play mp3 at all)
+                    let mp3 = '?'; try { mp3 = document.createElement('audio').canPlayType('audio/mpeg') || 'NO'; } catch (e) {}
+                    const diag = ' [' + bytes.length + ' bytes, starts ' + Array.from(bytes.slice(0, 4)).map(v => v.toString(16).padStart(2, '0')).join('') + ', mp3 support: ' + mp3 + ', sampleRate ' + audioContext.sampleRate + ']';
                     const tryDecode = left => audioContext.decodeAudioData(bytes.buffer.slice(0), resolve, err => {
-                        if (left > 0) setTimeout(() => tryDecode(left - 1), 400); else reject(err);
+                        if (left > 0) setTimeout(() => tryDecode(left - 1), 700);
+                        else { try { err = new Error((err && err.message ? err.name + ': ' + err.message : String(err)) + diag); } catch (e2) {} reject(err); }
                     });
-                    tryDecode(2);
+                    // the long All You Need to Know song is the biggest memory user: free it before the other songs are decoded
+                    if (name !== 'guide' && shopTheme.bufs.guide && !(shopTheme.playing && shopTheme.name === 'guide')) delete shopTheme.bufs.guide, shopTheme.loads.guide = null;
+                    tryDecode(3);
                 } catch (e) { reject(e); }
             }).then(b => { shopTheme.bufs[name] = b; return b; }).catch(e => { shopTheme.loads[name] = null; throw e; });
             return shopTheme.loads[name];
@@ -9745,7 +9862,7 @@
         }
         // ---- main menu song ("TEAPOT PALACE TOUR (Calm Rain)", Die Of Death OST): loops 0:00 -> 1:38 while you are in the menu ----
         const MENU_LOOP_END = 98;
-        let _menuMusAt = 0, _menuMusTries = 0;
+        let _menuMusAt = -1e9, _menuMusTries = 0;   // (-1e9: the very first start is immediate; the 4 s wait only spaces out RETRIES)
         function menuMusicSync() {
             try {
                 const inMenu = typeof game !== 'undefined' && game && !game.active && !game.introActive && !game.clashActive && !_tiOn;   // not during the title intro: the song starts when it ends
@@ -9999,7 +10116,7 @@
         // v1.0.32: every coin price is 35% cheaper (teacher hiring, placing and the in-battle upgrades)
         const PRICE_CUT = 0.65;
         const cheap = n => Math.round(n * PRICE_CUT);
-        const SHOP_PRICES = { medic: cheap(500), upgrade: cheap(300), mega: cheap(600), angry: cheap(200), math: cheap(600), arabic: cheap(500), tech: cheap(550), cap: cheap(500), capStep: cheap(200) };
+        const SHOP_PRICES = { medic: cheap(500), upgrade: cheap(300), mega: cheap(600), angry: cheap(200), math: cheap(600), arabic: cheap(500), tech: cheap(550), roll: cheap(600), cap: cheap(500), capStep: cheap(200) };
         const BASE_TOWER_CAP = 10;   // max of EACH teacher (More Teachers adds +3 per purchase)
         function getMathUnlockCost() {
             return SHOP_PRICES.math;
@@ -10013,34 +10130,38 @@
             if (type === 'math') return getMathCost();
             if (type === 'arabic') return getArabicCost();
             if (type === 'tech') return getTechCost();
+            if (type === 'roll') return getRollCost();
             if (type === 'tuff' || type === 'boys') return 0;   // admin characters: free
             return getSheikhPlaceCost();
         }
 
         // Max of each teacher type you can have placed. Starts at 5;
-        // the shop's "More Teachers" upgrade adds +3 per purchase.
+        // the shop's "More Teachers" upgrade: solo = pick teachers, each gets +1 (game.capPicks); Team Up/VS = +3 for everyone.
         // Solo battles: at most 5 Angry Teachers, 7 Mathematicians and 7 Arabic Experts. The Wise Sheikh keeps the
         // normal cap (More Teachers adds +3 to it). Team Up and VS keep the old cap for everyone.
-        const SOLO_CAPS = { angry: 5, math: 7, arabic: 7, tech: 5, tuff: 3, boys: 3 };
+        const SOLO_CAPS = { angry: 5, math: 7, arabic: 7, tech: 5, roll: 5, tuff: 3, boys: 3 };
         function getTowerCap(type) {
             if (type === 'tuff' || type === 'boys') return 3;   // admin characters: 3 in every mode
-            if (type && SOLO_CAPS[type] && !game.teamUp && !game.vs) return SOLO_CAPS[type];
-            return Math.round((BASE_TOWER_CAP + game.towerCapBonus) * (game.teamUp ? TEAM_MULT : 1));
+            const picks = (game.capPicks && game.capPicks[type]) || 0;   // solo: +1 per time you picked this teacher in More Teachers
+            if (type && SOLO_CAPS[type] && !game.teamUp && !game.vs) return SOLO_CAPS[type] + picks;
+            return Math.round((BASE_TOWER_CAP + game.towerCapBonus) * (game.teamUp ? TEAM_MULT : 1)) + (game.teamUp || game.vs ? 0 : picks);
         }
         function getArabicCost() { return cheap(350); }
         function getTechCost() { return cheap(380); }
+        function getRollCost() { return cheap(400); }
 
         function towerName(type) {
             if (type === 'angry') return 'Angry Teacher';
             if (type === 'math') return 'Mathematician';
             if (type === 'arabic') return 'Arabic Expert';
             if (type === 'tech') return 'Tech Savvy';
+            if (type === 'roll') return 'Roll Call';
             if (type === 'tuff') return 'Tuff Sheikh';
             if (type === 'boys') return 'BOYS';
             return 'Wise Sheikh';
         }
 
-        let _lastCostLabels = { sheikh: '', angry: '', math: '', arabic: '', tech: '', tuff: '', boys: '' };
+        let _lastCostLabels = { sheikh: '', angry: '', math: '', arabic: '', tech: '', roll: '', tuff: '', boys: '' };
         function refreshTowerCostLabels() {
             try { refreshTowerButtonImages(); } catch (e) {}
             const cap = getTowerCap('sheikh');
@@ -10055,6 +10176,8 @@
             const mText = (getPlaceCost('math') === 0 ? 'Cost: FREE' : 'Cost: ' + getMathCost() + ' 🪙') + ' (' + mCount + '/' + getTowerCap('math') + ')';
             const aText = 'Cost: ' + getArabicCost() + ' 🪙 (' + aCount + '/' + getTowerCap('arabic') + ')';
             const teText = 'Cost: ' + getTechCost() + ' 🪙 (' + ownTowerCount('tech') + '/' + getTowerCap('tech') + ')';
+            const roText = 'Cost: ' + getRollCost() + ' 🪙 (' + ownTowerCount('roll') + '/' + getTowerCap('roll') + ')';
+            if (roText !== _lastCostLabels.roll) { document.getElementById('rollCost').textContent = roText; _lastCostLabels.roll = roText; }
             if (teText !== _lastCostLabels.tech) { document.getElementById('techCost').textContent = teText; _lastCostLabels.tech = teText; }
             const tText = 'FREE · Admin only (' + ownTowerCount('tuff') + '/' + getTowerCap('tuff') + ')';
             const boText = 'FREE · Admin only (' + ownTowerCount('boys') + '/' + getTowerCap('boys') + ')';
@@ -10606,9 +10729,11 @@
             schoolHurt: false,
             balancedMode: false,
             towerCapBonus: 0,
+            capPicks: {},          // solo: how many EXTRA of each teacher the shop's More Teachers gave (+1 per pick)
             mathUnlocked: false,
             arabicUnlocked: false,
             techUnlocked: false,
+            rollUnlocked: false,
             triTrackActive: false, splitEarly: false,
             kills: 0, bossKills: 0, coinsEarned: 0, placed: 0,   // round stats shown on the losing screen
             lose: null,           // the losing cutscene (see startLoseScene)
@@ -10652,7 +10777,13 @@
         const MATH_SHUSH_CHARGE = 2, ARABIC_TUCK_CHARGE = 5, SHEIKH_WAVE_CHARGE = 10;   // % of an ultimate: per kebab Math shushes, per Arabic Expert tuck (needs his buff), per cleared wave for each Wise Sheikh
         // Tech Savvy (Quad only): Cracka! opens a crack, the racecar is his ultimate
         const TECH_CRACK_CD = 600, TECH_CRACK_FRAMES = 300, TECH_CRACK_R = 40, TECH_FALL_CHANCE = 0.2, TECH_FALL_CHARGE = 8;
-        const TECH_ULT_RATE = 100 / (40 * 60), TECH_SETUP = 150, TECH_CAR_BONUS = 0.5;
+        const TECH_ULT_RATE = 100 / (30 * 60), TECH_SETUP = 150, TECH_CAR_BONUS = 0.5;
+        // Roll Call (Quad only): "Hands on heads!" every 5 s (3 s of damage + 1 speed slower + shaking on up to 4 kebabs), ult = Desk Slam shockwave
+        const RC_HANDS_CD = 300, RC_HANDS_FRAMES = 180, RC_HANDS_TARGETS = 4, RC_HANDS_TICK = 30, RC_HANDS_DMG = 0.8, RC_SLOW = 1, RC_HANDS_CHARGE = 8, RC_ULT_RATE = 100 / (55 * 60);
+        const RC_WIND = 22, RC_SLAM_FRAMES = 40, RC_SLAM_R = Math.round(2 * GRID_SIZE * 0.8 * 3),   /* 3x the Wise Sheikh's ultimate range (2 tiles x 0.8) */ RC_SLAM_PCT = 0.35, RC_SLAM_BOSS = 0.1;
+        function rcSlamR(age) { const k = Math.min(1, age / RC_SLAM_FRAMES); return RC_SLAM_R * (1 - (1 - k) * (1 - k)); }
+        // a kebab under Hands on heads walks RC_SLOW slower (never slower than 30% of its normal speed, so slow kebabs do not freeze)
+        function rcSpeed(sp) { return Math.max(sp * 0.3, sp - RC_SLOW); }
         const ARABIC_ULT_RATE = 100 / (75 * 60);   // Uniform Check charges slowly: about 75 seconds
         const UNIFORM_PICKS = 5;   // 5 random kebabs are pulled in; exactly one of them is expelled
         const SHEBAB_SENTENCES = ['يا شباب', 'السلام عليكم', 'ما شاء الله', 'بسم الله', 'الحمد لله', 'هيا بنا يا شباب', 'أحسنت يا شباب', 'العلم نور'];
@@ -11066,7 +11197,7 @@
             { id: 'shop1', shop: true, next: true, title: 'The shop', target: () => gmEl('#shopUpgradeList', 4),
               text: () => "A shop opens <b>every 15 waves</b>. This board has <b>upgrades</b>: more damage, faster attacks, school health and <b>👆 Click Power</b> (your mouse clicks on kebabs hit harder). You can make <b>TWO purchases</b> per shop, then it closes, so choose wisely." },
             { id: 'shop2', shop: true, next: true, after: 'shop1', title: 'Hire teachers', target: () => gmEl('#shopTeacherList', 4),
-              text: () => "This board <b>hires new teachers</b> (<b>you can hire any of them from the very first shop</b>: Mathematician, Angry Teacher, Arabic Expert or Tech Savvy) and <b>More Teachers</b>, which raises the max Wise Sheikhs by <b>+3</b>." },
+              text: () => "This board <b>hires new teachers</b> (<b>you can hire any of them from the very first shop</b>: Mathematician, Angry Teacher, Arabic Expert or Tech Savvy) and <b>More Teachers</b>, which lets you <b>pick teachers</b> to place <b>+1 more</b> of each." },
             { id: 'shop3', shop: true, next: true, after: 'shop2', title: 'Prices & coins', target: () => gmBoxes(['#shopNumberLabel', '#shopBalance'], 10),
               text: () => "Your coins are shown here. Prices go <b>up every shop</b> you reach. Rows you can't afford shake, and the shop teacher tells you." },
 
@@ -11105,7 +11236,7 @@
               text: () => "<b>Mega upgrades</b> (they appear at wave 45) are huge: <b>3.5× damage</b> or <b>2.5× attack speed</b>. They stack with the smaller ones." },
             { id: 'up_cap', next: true, title: 'Upgrade: More Teachers', when: () => gmHasUp('towercap'),
               target: () => gmEl('.tower-selector'),
-              text: () => "<b>More Teachers</b>: you can now place up to <b>" + getTowerCap('sheikh') + " Wise Sheikhs</b>." },
+              text: () => "<b>More Teachers</b>: the teachers you picked can each place one more (Wise Sheikhs: up to <b>" + getTowerCap('sheikh') + "</b>)." },
 
             // --- things that happen while you play ---
             { id: 'kebab', next: true, title: 'A kebab!', when: () => !!gmFirstEnemy(), target: () => gmEnemyShape(gmFirstEnemy()),
@@ -11136,7 +11267,7 @@
               text: () => "The <b>OZ Tag Kebab</b> is <b>much faster</b> than the others. Put teachers near the end of the track." },
             { id: 'cap', next: true, title: 'Teacher limit', when: () => ['sheikh', 'angry', 'math', 'arabic', 'tech'].some(t => gmCount(t) >= getTowerCap(t)),
               target: () => gmEl('.tower-selector'),
-              text: () => "You have the <b>maximum</b> of one teacher type. Wise Sheikhs: up to " + getTowerCap('sheikh') + " (the shop's <b>More Teachers</b> adds +3). Angry Teachers: " + getTowerCap('angry') + ", Mathematicians and Arabic Experts: " + getTowerCap('math') + ", Tech Savvys: " + getTowerCap('tech') + "." },
+              text: () => "You have the <b>maximum</b> of one teacher type. Wise Sheikhs: up to " + getTowerCap('sheikh') + " (the shop's <b>More Teachers</b> adds +1 to each teacher you pick). Angry Teachers: " + getTowerCap('angry') + ", Mathematicians and Arabic Experts: " + getTowerCap('math') + ", Tech Savvys: " + getTowerCap('tech') + "." },
             { id: 'lowhp', next: true, title: 'School in danger!', when: () => game.health > 0 && game.health <= game.maxHealth * 0.3,
               target: () => gmEl(document.getElementById('health').closest('.stat-box')),
               text: () => "Your school's health is <b>low</b>. Add teachers where the kebabs get through, use ultimates, and buy <b>School Health</b> in the next shop." }
@@ -11770,7 +11901,7 @@
                 "Wise Sheikh's ultimate shakes the whole room. Charge it up and let it rip!",
                 "At wave 40 a third track opens. Spread your teachers out!",
                 "Each upgrade can be bought twice. Max them out over time!",
-                "'More Teachers' gives +3 of EVERY teacher type. Crowded classroom!",
+                "'More Teachers' lets you pick teachers to place one more of each. Crowded classroom!",
                 "Every kebab you defeat gives you 15 coins, a boss gives 60, and every wave you clear adds 20 more!",
                 "The Mathematician's Shhhh! only reaches nearby kebabs, so place him close to the track.",
                 "Angry Teacher types on her laptop right before she marks kebabs. Watch for it!"
@@ -12175,7 +12306,10 @@
             return game.purchasedUpgrades[id] || 0;
         }
         const MAX_CLICK_POWER = 3, CLICK_POWER_STEP = 4;
+        const MAX_CAP_BUYS = 3;   // More Teachers (solo): buy it up to 3 times; the 1st lets you pick 3 teachers, the 2nd 4, the 3rd 5
+        function capPickCount(timesBought) { return 3 + timesBought; }
         function upgradeMaxed(id) {
+            if (id === 'towercap' && !(game.teamUp || game.vs)) return upgradeCount(id) >= MAX_CAP_BUYS;
             return upgradeCount(id) >= (id === 'click' ? MAX_CLICK_POWER : MAX_PER_UPGRADE);
         }
         // Damage of one mouse click on a kebab: 1, then +4 for every Click Power bought (up to 13)
@@ -12225,7 +12359,7 @@
             const upgradeCost = Math.round(SHOP_PRICES.upgrade * priceMult);
             const megaUpgradeCost = Math.round(SHOP_PRICES.mega * priceMult);
             const medicCost = Math.round(SHOP_PRICES.medic * priceMult);
-            const bought = id => upgradeCount(id) + '/' + MAX_PER_UPGRADE + ' bought';
+            const bought = id => upgradeCount(id) + '/' + (id === 'towercap' && !online ? MAX_CAP_BUYS : MAX_PER_UPGRADE) + ' bought';
 
             document.getElementById('shopNumberLabel').textContent = 'Shop #' + shopNumber + ' - prices rise every shop';
             const _bl = document.getElementById('shopBuysLabel');
@@ -12283,16 +12417,18 @@
             // Team Up and VS keep the old order (Angry Teacher always, Mathematician from wave 30, no Arabic Expert).
             const online = game.teamUp || game.vs;
             const quadMap = game.mapId === 'quad';
-            const unlockWave = online ? { angry: 0, math: 30, arabic: 9999, tech: 9999 } : { math: 15, angry: 15, arabic: 15, tech: 15 };   // solo: every teacher is hireable from the FIRST shop (wave 15); you still buy one thing per shop visit
+            const unlockWave = online ? { angry: 0, math: 30, arabic: 9999, tech: 9999, roll: 9999 } : { math: 15, angry: 15, arabic: 15, tech: 15, roll: 15 };   // solo: every teacher is hireable from the FIRST shop (wave 15); you still buy one thing per shop visit
             const teacherRows = [
                 { type: 'math', name: '📐 Mathematician', desc: 'Shushes kebabs back · two random ultimates', price: getMathUnlockCost(), owned: game.mathUnlocked, hired: "He's already on your team!" },
                 { type: 'angry', name: '👩‍🏫 Angry Teacher', desc: 'Writes Negative: marked kebabs take 2.5x damage', price: SHOP_PRICES.angry, owned: document.getElementById('angryBtn').style.display !== 'none', hired: "She's already on your team!" },
                 { type: 'arabic', name: '🪑 Arabic Expert', desc: 'Sits 2 kebabs on the floor for 3 seconds · no ultimate', price: SHOP_PRICES.arabic, owned: !!game.arabicUnlocked, hired: "He's already on your team!" },
+                { type: 'roll', name: '📋 Roll Call', desc: 'Hands on heads! hurts, slows and shakes kebabs · Desk Slam ultimate', price: SHOP_PRICES.roll, owned: !!game.rollUnlocked, hired: "He's already on your team!" },
                 { type: 'tech', name: '🔧 Tech Savvy', desc: 'Cracka! opens cracks kebabs fall into · CO2 racecar ultimate', price: SHOP_PRICES.tech, owned: !!game.techUnlocked, hired: "He's already on your team!" }
             ];
             if (online) teacherRows.sort((a, b) => (a.type === 'angry' ? 0 : 1) - (b.type === 'angry' ? 0 : 1));   // Team Up / VS: Angry Teacher first
             for (const r of teacherRows) {
-                if ((r.type === 'arabic' || r.type === 'tech') && online) continue;
+                if ((r.type === 'arabic' || r.type === 'tech' || r.type === 'roll') && online) continue;
+                if (r.type === 'roll' && !quadMap) { addMenuRow(teList, { name: r.name, desc: 'Only teaches on The Quad', price: r.price, off: true, priceLabel: '🔒', offLine: 'Roll Call only works on The Quad (the soccer field). Not on this map!' }); continue; }
                 if (r.type === 'tech' && !quadMap) { addMenuRow(teList, { name: r.name, desc: 'Only teaches on The Quad', price: r.price, off: true, priceLabel: '🔒', offLine: 'Tech Savvy only works on The Quad (the soccer field). Not on this map!' }); continue; }
                 if (r.type === 'arabic' && !quadMap) { addMenuRow(teList, { name: r.name, desc: 'Only teaches on The Quad', price: r.price, off: true, priceLabel: '🔒', offLine: 'The Arabic Expert only teaches on The Quad (the soccer field). Not on this map!' }); continue; }
                 const w = unlockWave[r.type];
@@ -12301,10 +12437,14 @@
                 else addMenuRow(teList, { name: r.name, desc: r.desc, price: r.price, buy: () => buyTeacher(r.type, r.price) });
             }
             const capCost = Math.round((SHOP_PRICES.cap + SHOP_PRICES.capStep * upgradeCount('towercap')) * priceMult);
-            addMenuRow(teList, {
+            addMenuRow(teList, online ? {
                 name: '🏫 More Teachers', desc: '+3 max Wise Sheikhs · now ' + getTowerCap('sheikh') + ' · ' + bought('towercap'),
                 price: capCost, off: upgradeMaxed('towercap'), priceLabel: upgradeMaxed('towercap') ? 'MAXED' : null,
                 buy: () => buyUpgrade('towercap', capCost, 3, 'towercap')
+            } : {
+                name: '🏫 More Teachers', desc: 'Pick ' + capPickCount(upgradeCount('towercap')) + ' of your teachers: each can place +1 more · ' + bought('towercap'),
+                price: capCost, off: upgradeMaxed('towercap'), priceLabel: upgradeMaxed('towercap') ? 'MAXED' : null,
+                buy: () => openCapPicker(capCost)
             });
         }
 
@@ -12354,6 +12494,9 @@
             } else if (type === 'arabic') {
                 game.arabicUnlocked = true;
                 document.getElementById('arabicBtn').style.display = 'block';
+            } else if (type === 'roll') {
+                game.rollUnlocked = true;
+                document.getElementById('rollBtn').style.display = 'block';
             } else if (type === 'tech') {
                 game.techUnlocked = true;
                 document.getElementById('techBtn').style.display = 'block';
@@ -12361,6 +12504,53 @@
             return true;
         }
 
+        // ===== MORE TEACHERS (solo): pick teachers, each can place +1 more =====
+        // 1st purchase: pick 3 teachers, 2nd: 4, 3rd: 5 (only teachers you have hired and can place on this map are offered).
+        function capPickOptions() {
+            const quad = game.mapId === 'quad', list = [{ type: 'sheikh', name: 'Wise Sheikh' }];
+            if (document.getElementById('angryBtn').style.display !== 'none') list.push({ type: 'angry', name: 'Angry Teacher' });
+            if (game.mathUnlocked) list.push({ type: 'math', name: 'Mathematician' });
+            if (game.arabicUnlocked && quad) list.push({ type: 'arabic', name: 'Arabic Expert' });
+            if (game.techUnlocked && quad) list.push({ type: 'tech', name: 'Tech Savvy' });
+            if (game.rollUnlocked && quad) list.push({ type: 'roll', name: 'Roll Call' });
+            return list;
+        }
+        function openCapPicker(cost) {
+            if (shopState !== 'open' || upgradeMaxed('towercap') || !shopCanAfford(cost)) return;
+            const opts = capPickOptions(), want = Math.min(capPickCount(upgradeCount('towercap')), opts.length), chosen = new Set();
+            const modal = document.getElementById('capPickModal'), grid = document.getElementById('capPickGrid');
+            const yes = document.getElementById('capPickYes'), no = document.getElementById('capPickNo');
+            document.getElementById('capPickSub').textContent = 'Pick ' + want + ' teacher' + (want === 1 ? '' : 's') + '. Each one you pick can place 1 more.' + (want < capPickCount(upgradeCount('towercap')) ? ' (Hire more teachers to pick more next time.)' : '');
+            const render = () => {
+                grid.innerHTML = '';
+                for (const o of opts) {
+                    const b = document.createElement('button'); b.type = 'button';
+                    const full = !chosen.has(o.type) && chosen.size >= want;
+                    b.className = 'cap-card' + (chosen.has(o.type) ? ' on' : '') + (full ? ' off' : '');
+                    const now = getTowerCap(o.type);
+                    b.innerHTML = '<span class="cn">' + (chosen.has(o.type) ? '✔ ' : '') + o.name + '</span><span class="cc">max ' + now + ' → ' + (now + (chosen.has(o.type) ? 1 : 0)) + '</span>';
+                    b.onclick = () => { if (chosen.has(o.type)) chosen.delete(o.type); else if (chosen.size < want) chosen.add(o.type); render(); };
+                    grid.appendChild(b);
+                }
+                document.getElementById('capPickCount').textContent = chosen.size + ' / ' + want + ' picked';
+                yes.disabled = chosen.size !== want; yes.style.opacity = yes.disabled ? 0.5 : 1;
+            };
+            const close = () => { modal.classList.remove('show'); yes.onclick = null; no.onclick = null; document.removeEventListener('keydown', onKey, true); };
+            const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } };
+            document.addEventListener('keydown', onKey, true);
+            no.onclick = close;
+            yes.onclick = () => {
+                if (chosen.size !== want || shopState !== 'open' || upgradeMaxed('towercap') || !shopCanAfford(cost)) return;
+                close();
+                if (!game.testMode) game.sentrals -= cost;
+                game.purchasedUpgrades.towercap = upgradeCount('towercap') + 1;
+                game.capPicks = game.capPicks || {};
+                chosen.forEach(t => { game.capPicks[t] = (game.capPicks[t] || 0) + 1; });
+                try { refreshTowerCostLabels(); } catch (e) {}
+                shopPurchased();
+            };
+            render(); modal.classList.add('show');
+        }
         function buyUpgrade(id, cost, multiplier, type) {
             if (shopState !== 'open') return;
             if (isGuest()) { if (upgradeMaxed(id) || !shopCanAfford(cost)) return; netAct({ t: 'buyU', id: id, cost: cost, multiplier: multiplier, type: type }); shopPurchased(); return; }
@@ -12610,6 +12800,7 @@
             if (owner === 'math') return '#FF8C00';
             if (owner === 'arabic') return '#E53935';
             if (owner === 'tech') return '#FFB300';
+            if (owner === 'roll') return '#FF6A00';
             if (owner === 'tuff') return '#FF1A1A';
             if (owner === 'boys') return '#FF3DB8';
             return '#FF1493';
@@ -12619,6 +12810,7 @@
             if (owner === 'math') return '255, 140, 0';
             if (owner === 'arabic') return '229, 57, 53';
             if (owner === 'tech') return '255, 179, 0';
+            if (owner === 'roll') return '255, 106, 0';
             if (owner === 'tuff') return '255, 26, 26';
             if (owner === 'boys') return '255, 61, 184';
             return '255, 20, 147';
@@ -12981,6 +13173,89 @@
         }
         // Tech Savvy: black shirt, light skin, short black hair on top, a small triangular beard that stays on his face.
         // The Safety Glasses skin adds clear safety glasses.
+        // Roll Call: a round torso in a white t-shirt, a big round face with Steve-style hair and a side beard. "Hands on heads!" = he puts his hands on his own head. Desk Slam = he lifts
+        // both fists, then bangs them down on a desk and an orange shockwave rolls out.
+        function drawRollCall(tower, x, y0, animT) {
+            const U = tower.slamU, up = U ? (U.f < RC_WIND ? Math.min(1, U.f / (RC_WIND - 4)) : Math.max(0, 1 - (U.f - RC_WIND) / 6)) : 0;
+            const hh = tower.handsT > 0 ? Math.sin(Math.min(1, tower.handsT / 46) * Math.PI) : 0;
+            const y = y0 + (U && U.f >= RC_WIND && U.f < RC_WIND + 6 ? 4 : 0);
+            drawBodyCached('ro|body', x, y, (x, y) => {
+                // striped t-shirt torso
+                ctx.save(); ctx.beginPath(); ctx.arc(x, y, 28, 0, Math.PI * 2); ctx.clip();
+                ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x - 29, y - 29, 58, 58);
+                ctx.fillStyle = '#E4E8EE'; ctx.fillRect(x - 29, y + 14, 58, 15);   // a soft shade at the bottom of the shirt
+                ctx.restore();
+                ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 28, 0, Math.PI * 2); ctx.stroke();
+                // big round face (big cheeks), Minecraft-Steve hair and a side beard that follows the face down to the chin
+                const HX = 18.5, HY = 17, hcy = y - 29;
+                ctx.fillStyle = '#E3B98F'; ctx.beginPath(); ctx.ellipse(x, hcy, HX, HY, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.save(); ctx.beginPath(); ctx.ellipse(x, hcy, HX, HY, 0, 0, Math.PI * 2); ctx.clip();
+                ctx.fillStyle = '#1A1A1A';
+                ctx.fillRect(x - 22, hcy - 20, 44, 9.5);                                        // thin flat top
+                ctx.fillRect(x - 22, hcy - 14, 7.5, 9); ctx.fillRect(x + 14.5, hcy - 14, 7.5, 9);   // short square sides
+                {   // beard: thick on both sides of the jaw, joined by a thin strip along the chin (like the doodle), only on the face edge
+                    const outer = [], inner = [], steps = 22;
+                    for (let k = 0; k <= steps; k++) {
+                        const f = -0.02 + (Math.PI + 0.04) * (k / steps), c = Math.cos(f), sn = Math.sin(f);
+                        const w = 2.2 + 5.6 * (Math.exp(-Math.pow(f - 0.42, 2) / 0.3) + Math.exp(-Math.pow(f - (Math.PI - 0.42), 2) / 0.3));   // thick patches sit lower on the cheeks
+                        const lift = 3.2 * Math.pow(Math.max(0, sn), 6);                                                                      // the chin strip is raised a bit
+                        outer.push([x + (HX + 1) * c, hcy + (HY + 2) * sn]); inner.push([x + (HX - w) * c, hcy + (HY - w * 0.9 - lift) * sn]);
+                    }
+                    ctx.beginPath(); outer.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]));
+                    for (let i = inner.length - 1; i >= 0; i--) ctx.lineTo(inner[i][0], inner[i][1]);
+                    ctx.closePath(); ctx.fill();
+                }
+                ctx.restore();
+                ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, hcy, HX, HY, 0, 0, Math.PI * 2); ctx.stroke();
+            });
+            drawTeacherEyes(tower, x - 6, y - 28, x + 6, y - 28, 2, '#000000');
+                ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 2; ctx.lineCap = 'round';   // straight eyebrows
+                ctx.beginPath(); ctx.moveTo(x - 10, y - 34); ctx.lineTo(x - 2.5, y - 34); ctx.moveTo(x + 2.5, y - 34); ctx.lineTo(x + 10, y - 34); ctx.stroke(); ctx.lineCap = 'butt';
+            ctx.fillStyle = '#E3B98F'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
+            const hand = (hx, hy) => { ctx.beginPath(); ctx.arc(hx, hy, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); };
+            if (hh > 0) {                       // Hands on heads!: both hands rest on top of his head
+                const lift = (1 - hh) * 10;
+                hand(x - 13, y - 47 + lift); hand(x + 13, y - 47 + lift);
+            }
+            if (U) {                            // Desk Slam: fists up, then down on a desk
+                const slamK = U.f >= RC_WIND ? Math.min(1, (U.f - RC_WIND) / 5) : 0;
+                const hyy = y - 30 - up * 30 + slamK * 57;
+                if (slamK > 0 || up > 0.4) {
+                    ctx.fillStyle = '#8D5A2B'; ctx.fillRect(x - 29, y + 24, 58, 9); ctx.strokeRect(x - 29, y + 24, 58, 9);
+                    ctx.fillStyle = '#6E4320'; ctx.fillRect(x - 25, y + 33, 5, 12); ctx.fillRect(x + 20, y + 33, 5, 12);
+                    ctx.fillStyle = '#E3B98F';
+                }
+                hand(x - 25, Math.min(hyy, y + 21)); hand(x + 25, Math.min(hyy, y + 21));
+            }
+        }
+        // the orange shockwave that flies out of the desk: 4 curved waves
+        function drawRollSlam(tw) {
+            const U = tw.slamU; if (!U || U.f <= RC_WIND) return;
+            const age = U.f - RC_WIND, R = rcSlamR(age), fade = Math.max(0, 1 - age / RC_SLAM_FRAMES), cx = tw.x - cameraOffset, cy = tw.y + 24, SQ = 0.62;
+            ctx.save();
+            const trails = lowFx() ? 1 : 3, span = Math.PI * 0.19;   // each curve covers ~68 degrees of the circle (4 curves with small gaps)
+            for (let tr = trails - 1; tr >= 0; tr--) {
+                const rr = R - tr * 22; if (rr <= 6) continue;
+                const th = (22 * fade + 6) * (1 - tr * 0.25), al = fade * (1 - tr * 0.32);
+                for (let w = 0; w < 4; w++) {
+                    const mid = Math.PI / 4 + w * Math.PI / 2 + age * 0.004, a0 = mid - span, a1 = mid + span, N = 14, outer = [], inner = [];
+                    for (let k = 0; k <= N; k++) {
+                        const t = k / N, a = a0 + (a1 - a0) * t, thick = th * Math.sin(Math.PI * t) + 0.6, ro = rr, ri = Math.max(0, rr - thick);
+                        outer.push([cx + Math.cos(a) * ro, cy + Math.sin(a) * ro * SQ]); inner.push([cx + Math.cos(a) * ri, cy + Math.sin(a) * ri * SQ]);
+                    }
+                    ctx.beginPath(); outer.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]));
+                    for (let i = inner.length - 1; i >= 0; i--) ctx.lineTo(inner[i][0], inner[i][1]);
+                    ctx.closePath();
+                    ctx.fillStyle = 'rgba(255,' + (106 + tr * 45) + ',0,' + (al * 0.9).toFixed(3) + ')'; ctx.fill();
+                    if (tr === 0) { ctx.strokeStyle = 'rgba(255,235,190,' + (al * 0.9).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); outer.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); }
+                }
+            }
+            if (!lowFx() && age < 14) {   // a puff of dust where the desk hit the ground
+                ctx.fillStyle = 'rgba(255,210,150,' + ((1 - age / 14) * 0.7).toFixed(3) + ')';
+                for (let i = 0; i < 8; i++) { const a = i * 0.785 + 0.3, d = 10 + age * 3.2; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d * SQ, 4 - age * 0.2, 0, Math.PI * 2); ctx.fill(); }
+            }
+            ctx.restore();
+        }
         function drawTechSavvy(tower, x, y0, animT) {
             const st = tower.techU ? 1 : 0, ck = tower.crackT > 0 ? Math.sin((1 - tower.crackT / 24) * Math.PI) : 0;
             const y = y0 + ck * 4 + st * 3;
@@ -13792,7 +14067,7 @@
                 this.shebabCharge = 0;
                 this.shebabMax = 100;
                 this.bobOffset = Math.random() * Math.PI * 2;
-                this.hp = (type === 'sheikh' ? 10 : ((type === 'tuff' || type === 'boys') ? 20 : (type === 'math' ? 125 : (type === 'arabic' ? 12 : (type === 'tech' ? 10 : 8))))) * (game.teamUp ? TEAM_MULT : (game.vs ? 2 : 1));
+                this.hp = (type === 'sheikh' ? 10 : ((type === 'tuff' || type === 'boys') ? 20 : (type === 'math' ? 125 : (type === 'arabic' ? 12 : (type === 'tech' ? 14 : (type === 'roll' ? 20 : 8)))))) * (game.teamUp ? TEAM_MULT : (game.vs ? 2 : 1));
                 this.maxHp = this.hp;
                 this.pl = 'p1';   // which player placed this teacher (online modes)
                 this.onTrack = false;
@@ -13812,6 +14087,8 @@
                     this.laserT = 0;        // frames of eye-lasers left
                 } else if (type === 'arabic') {
                     this.lastTuck = 240;     // first chair-tuck comes quickly
+                } else if (type === 'roll') {
+                    this.range = 3; this.lastHands = 200; this.handsT = 0; this.slamU = null;
                 } else if (type === 'tech') {
                     this.range = 3; this.lastCrack = 400; this.cracks = []; this.cars = []; this.techU = null; this.crackT = 0;
                 } else if (type === 'math') {
@@ -14048,6 +14325,7 @@
                         this.shebabCharge = Math.min(this.shebabCharge + 0.12, this.shebabMax);
                     }
                 }
+                if (this.type === 'roll') this.rollStep();
                 if (this.type === 'tech') {
                     // Cracka! every 10 seconds a crack opens in front of the kebab closest to the school (open for 5 seconds)
                     this.techCracksStep(game.enemies, game.particles);
@@ -14190,6 +14468,54 @@
                     .filter(e => Math.hypot(e.x - this.x, e.y - this.y) < shushRange)
                     .sort((a, b) => (b.pathIndex - a.pathIndex) || (b.progress - a.progress))
                     .slice(0, 3);
+            }
+
+            // ---- Roll Call ----
+            rollTargets() {
+                const r = this.range * GRID_SIZE;
+                return game.enemies.filter(e => !e.isMarcher && e.health > 0 && !(e.rollT > 0) && Math.hypot(e.x - this.x, e.y - this.y) <= r)
+                    .sort((a, b) => enemyPathLeft(a) - enemyPathLeft(b)).slice(0, RC_HANDS_TARGETS);   // the kebabs closest to the school first
+            }
+            rollHands(list) {
+                const P = game.particles, dmg = 25 * game.damageMultiplier * RC_HANDS_DMG;
+                for (const e of list) {
+                    e.rollT = RC_HANDS_FRAMES; e.rollTick = 0; e.rollDmg = dmg;
+                    P.push({ type: 'explosion', owner: 'roll', x: e.x, y: e.y, vx: 0, vy: 0, life: 16 });
+                    if (!this.isMenu && this.shebabCharge < this.shebabMax) this.shebabCharge = Math.min(this.shebabCharge + RC_HANDS_CHARGE, this.shebabMax);
+                }
+                this.handsT = 46; this.leanTimer = 12; this.leanDir = list[0].x >= this.x ? 1 : -1;
+                P.push({ type: 'text', owner: 'roll', x: this.x, y: this.y - 74, text: 'Hands on heads!', life: 50, size: 17 });
+                if (!lowFx() && !this.isMenu) playSound(330, 0.08, 'triangle');
+            }
+            rollStep() {
+                if (this.handsT > 0) this.handsT--;
+                if (!this.isMenu && !this.slamU && this.shebabCharge < this.shebabMax) this.shebabCharge = Math.min(this.shebabCharge + RC_ULT_RATE, this.shebabMax);
+                this.lastHands++;
+                if (this.lastHands >= RC_HANDS_CD && game.waveInProgress && !this.slamU) {
+                    const list = this.rollTargets();
+                    if (list.length) { this.rollHands(list); this.lastHands = 0; }
+                }
+                const U = this.slamU;
+                if (U) {
+                    U.f++;
+                    if (U.f === RC_WIND) {
+                        startShake(16, 7);
+                        playSound(70, 0.4, 'sawtooth'); playSound(140, 0.2, 'square');
+                        game.particles.push({ type: 'text', owner: 'roll', x: this.x, y: this.y - 82, text: 'DESK SLAM!', life: 60, size: 26 });
+                    }
+                    if (U.f > RC_WIND) {
+                        const age = U.f - RC_WIND, R1 = rcSlamR(age);
+                        for (const e of game.enemies) {
+                            if (e.health <= 0 || e.isMarcher || U.hit[e.id]) continue;
+                            if (Math.hypot(e.x - this.x, e.y - this.y) > R1 + 8) continue;
+                            U.hit[e.id] = 1;
+                            e.health -= e.isBoss ? e.maxHealth * RC_SLAM_BOSS : Math.max(e.health * RC_SLAM_PCT, 40 * game.damageMultiplier);
+                            e.hitFlash = 8;
+                            game.particles.push({ type: 'explosion', owner: 'roll', x: e.x, y: e.y, vx: 0, vy: 0, life: 22 });
+                        }
+                    }
+                    if (U.f >= RC_WIND + RC_SLAM_FRAMES) this.slamU = null;
+                }
             }
 
             // ---- Tech Savvy ----
@@ -14363,7 +14689,7 @@
             tryShoot() {
                 // Angry Teacher and Mathematician don't throw anything - they
                 // only use their periodic ability and their ultimate.
-                if (this.type === 'angry' || this.type === 'math' || this.type === 'arabic' || this.type === 'tech' || this.type === 'tuff' || this.type === 'boys') return;
+                if (this.type === 'angry' || this.type === 'math' || this.type === 'arabic' || this.type === 'tech' || this.type === 'roll' || this.type === 'tuff' || this.type === 'boys') return;
                 if (this.ultLockout > 0) return;    // out of breath after his ultimate
                 if (!game.waveInProgress || this.lastShot < this.fireRate || game.enemies.length === 0) return;
 
@@ -14576,6 +14902,17 @@
                 if (this.type === 'arabic' && !game.enemies.some(e => !e.isBoss && e.health > 0)) {
                     game.particles.push({ type: 'text', owner: 'arabic', x: this.x, y: this.y - 80, text: 'No kebabs to check!', life: 50, size: 18 });
                     return false;
+                }
+                if (this.type === 'roll') {
+                    if (this.slamU) return false;
+                    if (!game.enemies.some(e => e.health > 0 && !e.isMarcher)) {
+                        game.particles.push({ type: 'text', owner: 'roll', x: this.x, y: this.y - 80, text: 'No kebabs to slam!', life: 50, size: 16 });
+                        return false;
+                    }
+                    this.shebabCharge = 0;
+                    achStat('ultimates');
+                    this.slamU = { f: 0, hit: {} };
+                    return true;
                 }
                 if (this.type === 'tech') {
                     if (this.techU) return false;
@@ -14989,6 +15326,15 @@
                     }
                 }
                 if (this.hitSwing > 0) this.hitSwing--;
+                if (this.rollT > 0) {   // Roll Call's Hands on heads: damage over 3 seconds (the slow and the shake are below / in draw)
+                    this.rollT--;
+                    if (++this.rollTick >= RC_HANDS_TICK) {
+                        this.rollTick = 0;
+                        const d = this.rollDmg * (this.nsDamageMultiplier || 1);
+                        this.health -= d;
+                        game.particles.push({ type: 'text', color: '#FF6A00', x: this.x, y: this.y - 52, vy: -0.3, text: '-' + Math.round(d), life: 22, size: 13 });
+                    }
+                }
                 this.prevX = this.x;
                 this.prevY = this.y;
                 if (this.hitTimer > 0) this.hitTimer--;
@@ -15069,7 +15415,7 @@
                 const distance = Math.hypot(dx, dy);
                 if (distance > 0) { this.mdx = dx / distance; this.mdy = dy / distance; }
 
-                this.progress += this.speed;
+                this.progress += this.rollT > 0 ? rcSpeed(this.speed) : this.speed;
 
                 if (this.progress >= distance) {
                     this.pathIndex++;
@@ -15091,7 +15437,7 @@
 
             draw() {
                 const bounceY = Math.sin(game.frameCount * 0.08 + this.bounceOffset) * 2;
-                const x = this.x;
+                const x = this.x + (this.rollT > 0 ? Math.sin(game.frameCount * 2.4 + this.bounceOffset) * 2.4 : 0);   // shaking under Hands on heads
                 const y = this.y + bounceY;
 
                 ctx.lineCap = 'round';
@@ -15142,6 +15488,10 @@
                 ctx.strokeStyle = '#000';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(x - 20, y - 35, 40, 5);
+                if (this.rollT > 0) {   // little orange hands on its head
+                    ctx.fillStyle = '#FF6A00'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1.6;
+                    for (const hx of [-9, 9]) { ctx.beginPath(); ctx.arc(x + hx, y - 22, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+                }
             }
         }
 
@@ -16192,10 +16542,11 @@
         function placeCheck(type) {
             if (type === 'arabic' && game.mapId !== 'quad' && !game.testMode) { showToast('🪑 The Arabic Expert only works on The Quad.', 2800); return false; }
             if (type === 'tech' && game.mapId !== 'quad' && !game.testMode) { showToast('🔧 Tech Savvy only works on The Quad.', 2800); return false; }
+            if (type === 'roll' && game.mapId !== 'quad' && !game.testMode) { showToast('📋 Roll Call only works on The Quad.', 2800); return false; }
             const cost = getPlaceCost(type);
             if (!game.testMode && game.sentrals < cost) { showToast('⚠️ Not enough coins!'); return false; }
             if (ownTowerCount(type) >= getTowerCap(type)) {
-                showToast('⚠️ Max ' + getTowerCap(type) + ' ' + towerName(type) + ' reached!' + (type === 'sheikh' ? ' Buy "More Teachers" in the shop for +3.' : ''), 3500);
+                showToast('⚠️ Max ' + getTowerCap(type) + ' ' + towerName(type) + ' reached!' + ((game.teamUp || game.vs) ? (type === 'sheikh' ? ' Buy "More Teachers" in the shop for +3.' : '') : ' Pick it in the shop\'s "More Teachers" for +1.'), 3500);
                 return false;
             }
             return true;
@@ -16324,7 +16675,7 @@
         function refreshTowerButtonImages() {
             const key = settings.theme + '|' + (typeof EQUIPPED !== 'undefined' ? JSON.stringify(EQUIPPED) : '');
             if (key === _btnImgKey) return; _btnImgKey = key;
-            for (const ty of ['sheikh', 'angry', 'math', 'arabic', 'tech', 'tuff', 'boys']) {
+            for (const ty of ['sheikh', 'angry', 'math', 'arabic', 'tech', 'roll', 'tuff', 'boys']) {
                 const cv = document.getElementById(ty + 'Img'); if (!cv) continue;
                 const g = cv.getContext('2d'); g.clearRect(0, 0, 112, 112); g.drawImage(teacherPortrait(ty), 0, 0);
             }
@@ -16474,7 +16825,7 @@
                 if (!existing) {
                     const sameTypeCount = game.towers.filter(t => t.type === game.selectedTower).length;
                     if (sameTypeCount >= getTowerCap(game.selectedTower)) {
-                        showToast('⚠️ Max ' + getTowerCap(game.selectedTower) + ' ' + towerName(game.selectedTower) + ' reached!' + (game.selectedTower === 'sheikh' ? ' Buy "More Teachers" in the shop for +3.' : ''), 3500);
+                        showToast('⚠️ Max ' + getTowerCap(game.selectedTower) + ' ' + towerName(game.selectedTower) + ' reached!' + ((game.teamUp || game.vs) ? (game.selectedTower === 'sheikh' ? ' Buy "More Teachers" in the shop for +3.' : '') : ' Pick it in the shop\'s "More Teachers" for +1.'), 3500);
                         return;
                     }
                     const cost = getPlaceCost(game.selectedTower);
@@ -16637,6 +16988,10 @@
         function testUnlockTech() {
             game.techUnlocked = true;
             document.getElementById('techBtn').style.display = 'block';
+        }
+        function testUnlockRoll() {
+            game.rollUnlocked = true;
+            document.getElementById('rollBtn').style.display = 'block';
         }
 
         function testUnlockUpgrades() {
@@ -17148,6 +17503,10 @@
             const arabicBtnElem = document.getElementById('arabicBtn');
             if (arabicBtnElem.style.display !== 'none') {
                 arabicBtnElem.disabled = !((game.testMode || game.sentrals >= getPlaceCost('arabic')) && ownTowerCount('arabic') < getTowerCap('arabic'));
+            }
+            const rollBtnElem = document.getElementById('rollBtn');
+            if (rollBtnElem.style.display !== 'none') {
+                rollBtnElem.disabled = !((game.testMode || game.sentrals >= getPlaceCost('roll')) && ownTowerCount('roll') < getTowerCap('roll'));
             }
             const techBtnElem = document.getElementById('techBtn');
             if (techBtnElem.style.display !== 'none') {
@@ -17830,6 +18189,7 @@
         }
         function drawTowersLayer(towers, animT, alpha) {
             for (const tw of towers) if (tw.cracks && tw.cracks.length) drawTechCracks(tw);   // cracks lie on the ground, under everything
+            for (const tw of towers) if (tw.slamU) drawRollSlam(tw);   // Roll Call's Desk Slam shockwave also lies on the ground
             // Draw towers with camera offset
             for (let tower of towers) {
                 const screenX = tower.x - cameraOffset;
@@ -17993,6 +18353,8 @@
                     }
                 } else if (tower.type === 'arabic') {
                     drawArabicExpert(tower, x, y, animT);
+                } else if (tower.type === 'roll') {
+                    drawRollCall(tower, x, y, animT);
                 } else if (tower.type === 'tech') {
                     drawTechSavvy(tower, x, y, animT);
                 } else if (tower.type === 'math') {
@@ -18814,6 +19176,15 @@
         const TITLE_INTRO_KEY = 'ugd_intro_seen';
         var _tiTimers = [], _tiCb = null, _tiOn = false, _tiOrig = [];
         function tiLater(fn, ms) { _tiTimers.push(setTimeout(fn, ms)); }
+        // Browsers keep the sound engine locked on a fresh visit until the first click/key. Intro sounds scheduled while it is
+        // locked used to pile up and burst out together (or never play), so they are only played when it is really running.
+        function tiAudioOk() { try { return audioContext.state === 'running'; } catch (e) { return false; } }
+        var _tiStart = 0;
+        function tiSkipInput(e) {
+            if (e && e.type === 'keydown') { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || ['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'F5', 'F11', 'F12'].indexOf(e.key) >= 0) return; }
+            if (performance.now() - _tiStart < 900) return;     // clicks / keys while the page is still loading never skip the intro
+            titleIntroSkip();
+        }
         function maybeShowTitleIntro(done) {
             _tiCb = done;
             let seen = false;
@@ -18829,13 +19200,14 @@
             }
             if (seen || settings.introAnim === false || !menu || !title || menu.classList.contains('hidden') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { _tiCb = null; if (done) done(); return; }
             try { sessionStorage.setItem(TITLE_INTRO_KEY, '1'); } catch (e) {}
-            _tiOn = true;
+            _tiOn = true; _tiStart = performance.now();
+            try { if (audioContext.state === 'suspended') audioContext.resume(); } catch (e) {}
             document.body.classList.add('ti-hold', 'ti-played');
             // 1. an empty field first, teachers dropped in one at a time
             menuBattleInit(); MB.enemies.length = 0; MB.particles.length = 0; MB.spawnIn = 1e9;
             const GAP = 520, START = 500, t0 = performance.now();
             MB.intro = true;
-            MB.towers.forEach((t, i) => { t.introAt = t0 + START + i * GAP; tiLater(() => { try { playSound(330 + i * 70, 0.12, 'triangle'); playSound(110, 0.18, 'sine'); } catch (e) {} }, START + i * GAP + 230); });
+            MB.towers.forEach((t, i) => { t.introAt = t0 + START + i * GAP; tiLater(() => { if (!tiAudioOk()) return; try { playSound(330 + i * 70, 0.12, 'triangle'); playSound(110, 0.18, 'sine'); } catch (e) {} }, START + i * GAP + 230); });
             const towersDone = START + MB.towers.length * GAP + 300;
             // 2. the title letters
             let n = 0; _tiOrig = [];
@@ -18854,20 +19226,22 @@
             // the letters wait (hidden) until the teachers are all placed: their animations are delayed by the same amount
             title.querySelectorAll('.tl').forEach(l => { const i = +l.style.getPropertyValue('--i'); l.style.animationDelay = (towersDone + i * 85) + 'ms, ' + (towersDone + glint + i * 55) + 'ms'; });
             // every letter makes a little thunk when it lands (it lands at about 72% of its 950ms flight)
-            for (let i = 0; i < n; i++) tiLater(() => { try { playSound(150 + (i % 6) * 38, 0.09, 'square'); playSound(70 + (i % 4) * 10, 0.14, 'sine'); } catch (e) {} }, towersDone + i * 85 + 690);
+            for (let i = 0; i < n; i++) tiLater(() => { if (!tiAudioOk()) return; try { playSound(150 + (i % 6) * 38, 0.09, 'square'); playSound(70 + (i % 4) * 10, 0.14, 'sine'); } catch (e) {} }, towersDone + i * 85 + 690);
             // 3. after the shine has swept over every letter, the REMASTERED logo slams in (with a sound), then the buttons fade in
             const shineEnd = towersDone + glint + (n - 1) * 55 + 700;
             const ribbonAt = shineEnd + 120;
             tiLater(() => {
                 const rb = document.querySelector('.mm-ribbon'); if (rb) rb.classList.add('ri-in');
+                if (!tiAudioOk()) return;
                 try { playSound(60, 0.45, 'sine'); playSound(120, 0.3, 'sawtooth'); [523, 659, 784, 1047].forEach((f, k) => setTimeout(() => { try { playSound(f, 0.5, 'triangle'); } catch (e) {} }, 120 + k * 70)); } catch (e) {}
             }, ribbonAt);
             tiLater(titleIntroFinish, ribbonAt + 1250);
-            document.addEventListener('pointerdown', titleIntroSkip, { once: true, capture: true });
+            document.addEventListener('pointerdown', tiSkipInput, true);
         }
         function titleIntroFinish() {
             if (!_tiOn) return;
             _tiOn = false; _tiTimers.forEach(clearTimeout); _tiTimers = [];
+            document.removeEventListener('pointerdown', tiSkipInput, true);
             MB.intro = false; MB.towers.forEach(t => { t.introAt = null; t.dropAt = null; t.age = 99; t.leanTimer = 0; t.pairLean = 0; t.pairShift = 0; }); MB.spawnIn = 20;
             { const rb = document.querySelector('.mm-ribbon'); if (rb) { if (!rb.classList.contains('ri-in')) rb.classList.add('ri-in', 'ri-done'); else setTimeout(() => rb.classList.add('ri-done'), 700); } }
             document.body.classList.remove('ti-hold');                    // the buttons now run their normal fade-in
@@ -18879,7 +19253,7 @@
             if (cb) setTimeout(cb, 1300);
         }
         function titleIntroSkip() { if (_tiOn) { document.querySelectorAll('.tl').forEach(l => { l.style.animation = 'none'; l.style.opacity = 1; }); titleIntroFinish(); } }
-        document.addEventListener('keydown', () => titleIntroSkip());
+        document.addEventListener('keydown', tiSkipInput);
         // ===== END GAME INTRO =====
 
         // ===== MENU SCENE (a little live battle behind the main menu) =====
@@ -18914,7 +19288,7 @@
             MB.wctx = MB.world.getContext('2d');
             // teachers stand on the grass just beside the track
             // (off to the sides, so the menu in the middle does not cover them)
-            const types = [['sheikh', 150], ['angry', 330], ['math', 1090], ['sheikh', 1290], ['arabic', 760], ['tech', 560]];
+            const types = [['sheikh', 150], ['angry', 330], ['math', 1090], ['sheikh', 1290], ['arabic', 760], ['tech', 560], ['roll', 920]];
             const used = [];
             for (const [type, wantX] of types) {
                 let best = null, bd = 1e9;
@@ -18954,6 +19328,7 @@
             for (const t of MB.towers) {
                 t.updateLife();
                 if (t.type === 'tech') { t.techCracksStep(E, P); if (t.crackT > 0) t.crackT--; }
+                if (t.type === 'roll' && t.handsT > 0) t.handsT--;
                 if (t.gestureTimer > 0) t.gestureTimer--;
                 if (t.leanTimer > 0) t.leanTimer--;
                 if (t.shushT > 0) t.shushT--;
@@ -18984,6 +19359,12 @@
                     t.techCrack(near, P);
                 } else if (t.type === 'math') {
                     t.cd = 230 + Math.random() * 80;
+                    if (t.type === 'roll') {   // Hands on heads! (the little menu battle: no sound, tiny damage)
+                        t.handsT = 46; t.leanTimer = 12; t.leanDir = near.x >= t.x ? 1 : -1;
+                        for (const e of E) if (!(e.rollT > 0) && Math.hypot(e.x - t.x, e.y - t.y) < 260) { e.rollT = RC_HANDS_FRAMES; e.rollTick = 0; e.rollDmg = 4; }
+                        P.push({ type: 'text', owner: 'roll', x: t.x, y: t.y - 74, text: 'Hands on heads!', life: 50, size: 17 });
+                        continue;
+                    }
                     t.gestureTimer = 40; t.gestureType = 'shh'; t.shushT = 40; t.shushDir = near.x >= t.x ? 1 : -1;
                     P.push({ type: 'wind', x: t.x + 12, y: t.y - 6, life: 26 });
                     near.progress = Math.max(0, near.progress - 55); near.health -= 20 * (near.nsDamageMultiplier || 1);
