@@ -3398,7 +3398,7 @@ window.UDR_BG_ONLY=true;
 <body>
     <!-- VERSION TAG - keep in sync with the desktop app's package.json
          "version" field every time the game is updated -->
-    <div id="versionTag">v1.0.44 Release</div>
+    <div id="versionTag">v1.0.45 Release</div>
     <div id="syncIcon" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><g class="si-data"><rect x="12.5" y="1" width="7" height="2.6" rx="1.3" fill="#7CF"/><rect x="12.5" y="5" width="7" height="2.6" rx="1.3" fill="#7CF" opacity=".8"/><rect x="12.5" y="9" width="7" height="2.6" rx="1.3" fill="#7CF" opacity=".6"/></g><path class="si-box" d="M5 15h22l-1.6 12.5a2 2 0 0 1-2 1.7H8.6a2 2 0 0 1-2-1.7z" fill="#C8924B" stroke="#6b4420" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 15v5l3-1.4 3 1.4v-5" fill="#e6b872" opacity=".9"/><g class="si-lid"><path d="M3.5 11.2h25v4H3.5z" fill="#DDA55D" stroke="#6b4420" stroke-width="1.4" stroke-linejoin="round"/></g></svg></div>
 
     <!-- PWA UPDATE BANNER -->
@@ -4667,6 +4667,13 @@ window.UDR_BG_ONLY=true;
         // WHEN PUBLISHED: join every named entry above the last publish into ONE entry { pub: true, ver: 'vX Release', items: [all their bullets] }
         // (no name, no date). Older entries that never had a version are { pub: true, title: 'date text', items }.
         const UPDATE_LOG = [
+ {
+  "pub": true,
+  "ver": "v1.0.45 Release",
+  "items": [
+   "FIXED: the <b>sync box</b> icon showed up about every 5 seconds during a battle. Kills and XP change your progress constantly while you play, so it kept syncing. Now progress is <b>held back while a battle is running</b> and synced when the battle ends or you leave (or at most once a minute), and when you switch tabs or close the page"
+  ]
+ },
  {
   "pub": true,
   "ver": "v1.0.44 Release",
@@ -7829,8 +7836,18 @@ window.UDR_BG_ONLY=true;
         function pushAccountToCloud(acc) {
             if (!acc || !acc.cloudUid || !cloudAuthReady) return;
             clearTimeout(_syncTimer);
-            _syncTimer = setTimeout(() => { cloudSyncNow(); }, 4000);
+            // while a battle is running, kills / XP / stats change every few seconds: those wait and sync together AFTER the battle
+            // (or at most every 60 s), instead of syncing (and showing the box) over and over
+            let inBattle = false; try { inBattle = !!(game.active && !game.gameOver); } catch (e) {}
+            if (inBattle) _syncHeld = true;
+            _syncTimer = setTimeout(() => { _syncHeld = false; cloudSyncNow(); }, inBattle ? 60000 : 4000);
         }
+        let _syncHeld = false;
+        // the battle ended / you left it: sync what was held back
+        setInterval(() => { try { if (_syncHeld && !(game.active && !game.gameOver)) { _syncHeld = false; clearTimeout(_syncTimer); _syncTimer = setTimeout(() => { cloudSyncNow(); }, 1500); } } catch (e) {} }, 2000);
+        // leaving the page / switching tab: sync what is waiting so nothing is lost
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && _syncTimer) { _syncHeld = false; cloudSyncNow(); } });
+        window.addEventListener('pagehide', () => { if (_syncTimer) { try { cloudSyncNow(); } catch (e) {} } });
         // runs a sync right now if one is waiting (used before the page reloads); resolves when it is done
         function cloudFlushNow() {
             if (_syncTimer || _syncBusy) return cloudSyncNow() || Promise.resolve();
@@ -9492,7 +9509,7 @@ window.UDR_BG_ONLY=true;
                     'Press <b>Sign Up</b> in the main menu to make an account with a username and password, or <b>sign in with Google</b>. It is saved on this device.',
                     'Your account remembers your <b>best wave survived</b> and when you were last online.',
                     'You can <b>link a Google account</b> to back up your progress and pick it up on another device (Synced).',
-                    'When your progress really syncs with the cloud, a small <b>cardboard box</b> icon appears <b>under the version number</b> (top left): data goes into the box and the box closes. It only shows when something was actually saved or downloaded.',
+                    'When your progress really syncs with the cloud, a small <b>cardboard box</b> icon appears <b>under the version number</b> (top left): data goes into the box and the box closes. It only shows when something was actually saved or downloaded, and while you are in a battle it waits until the battle ends.',
                     '<b>Syncing never wipes your progress.</b> Each device downloads your cloud save and <b>merges</b> it with its own before uploading: skins, items, car skins, buffs, achievements and saved battles from both devices are kept, best waves and XP take the higher number, and Positives add up what each device earned and spent. Your look follows whichever device changed it last. It syncs when you open the game, come back to the tab, change something, and every couple of minutes. If you link an account to a Google account that already has progress, the two are merged.',
                     '<b>Forgot your password?</b> On the Log In screen press <b>Forgot your password?</b>, then <b>Verify with Google</b> and pick your Google account. You can then choose a new password. You do not need your username or old password. This works on any device, as long as the account is <b>linked to Google</b>.',
                     '<b>Game password:</b> an account made with Google (or linked to it) starts with no game password and you log in with the <b>Sign in with Google</b> button. In your <b>Profile</b> press <b>Set one</b> (or <b>Change</b>) to also log in with your username and password. That password is kept on <b>this device only</b>, so on a new device use Sign in with Google.',
