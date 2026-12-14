@@ -1,8 +1,8 @@
 // Service worker for Unity Defense Remastered (browser version).
-// Pages are fetched from the NETWORK first (and always revalidated), so reopening the link
-// gives the newest version as soon as it is published. The cache is only a fallback for when
-// you are offline. Bump CACHE_VERSION on every publish.
-const CACHE_VERSION = 'ugd-v38';
+// The game opens straight from the copy saved on the device (fast: no 8 MB network check or re-save on every visit).
+// A new version arrives through the "Update Now" banner: bumping CACHE_VERSION on every publish makes the browser install the
+// new worker, which downloads the fresh files into its own cache first. Bump CACHE_VERSION on every publish.
+const CACHE_VERSION = 'ugd-v39';
 const CACHE_NAME = 'unity-defense-remastered-' + CACHE_VERSION;
 
 const ASSETS_TO_CACHE = [
@@ -22,7 +22,7 @@ self.addEventListener('install', (event) => {
             ))
         )
     );
-    self.skipWaiting();
+    // (no skipWaiting here: the page shows the "Update Now" banner and switches when the player presses it)
 });
 
 self.addEventListener('activate', (event) => {
@@ -39,15 +39,15 @@ self.addEventListener('fetch', (event) => {
     if (req.method !== 'GET') return;
     if (new URL(req.url).origin !== location.origin) return;   // other sites (Firebase etc.) are not touched
     event.respondWith(
-        fetch(req, { cache: 'no-cache' })
-            .then((res) => {
-                if (res && res.ok) {
-                    const copy = res.clone();
-                    caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
-                }
-                return res;
+        caches.open(CACHE_NAME).then((cache) =>
+            cache.match(req, { ignoreSearch: true }).then((hit) => {
+                if (hit) return hit;                              // saved copy: instant
+                return fetch(req).then((res) => {                 // not saved yet: get it, and keep it
+                    if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+                    return res;
+                }).catch(() => (req.mode === 'navigate' ? cache.match('./index.html') : Response.error()));
             })
-            .catch(() => caches.match(req).then((cached) => cached || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
+        )
     );
 });
 
