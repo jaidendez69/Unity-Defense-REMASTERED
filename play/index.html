@@ -638,6 +638,15 @@
             margin-bottom: 12px;
         }
 
+        #syncIcon { position: fixed; top: 24px; left: 8px; z-index: 99999; pointer-events: none; opacity: 0; filter: drop-shadow(0 1px 2px rgba(0,0,0,.8)); }
+        #syncIcon.on { animation: siShow 2s ease forwards; }
+        #syncIcon .si-lid { transform-box: fill-box; transform-origin: 0% 100%; }
+        #syncIcon.on .si-lid { animation: siLid 2s ease forwards; }
+        #syncIcon.on .si-data { animation: siData 2s ease-in forwards; }
+        @keyframes siShow { 0% { opacity: 0; } 8% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+        @keyframes siLid { 0% { transform: rotate(-62deg) translateY(-2px); } 45% { transform: rotate(-62deg) translateY(-2px); } 70%, 100% { transform: rotate(0) translateY(0); } }
+        @keyframes siData { 0% { transform: translateY(-2px); opacity: 0; } 12% { opacity: 1; } 42% { transform: translateY(14px); opacity: 1; } 52%, 100% { transform: translateY(18px); opacity: 0; } }
+        body.clash-on #syncIcon { visibility: hidden; }
         #versionTag {
             position: fixed;
             top: 6px;
@@ -3377,7 +3386,8 @@
 <body>
     <!-- VERSION TAG - keep in sync with the desktop app's package.json
          "version" field every time the game is updated -->
-    <div id="versionTag">v1.0.43 Release</div>
+    <div id="versionTag">v1.0.44 Release</div>
+    <div id="syncIcon" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><g class="si-data"><rect x="12.5" y="1" width="7" height="2.6" rx="1.3" fill="#7CF"/><rect x="12.5" y="5" width="7" height="2.6" rx="1.3" fill="#7CF" opacity=".8"/><rect x="12.5" y="9" width="7" height="2.6" rx="1.3" fill="#7CF" opacity=".6"/></g><path class="si-box" d="M5 15h22l-1.6 12.5a2 2 0 0 1-2 1.7H8.6a2 2 0 0 1-2-1.7z" fill="#C8924B" stroke="#6b4420" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 15v5l3-1.4 3 1.4v-5" fill="#e6b872" opacity=".9"/><g class="si-lid"><path d="M3.5 11.2h25v4H3.5z" fill="#DDA55D" stroke="#6b4420" stroke-width="1.4" stroke-linejoin="round"/></g></svg></div>
 
     <!-- PWA UPDATE BANNER -->
     <div id="updatingOverlay"><div class="up-title">UPDATING</div><div class="up-spin"></div>
@@ -4647,6 +4657,14 @@
         const UPDATE_LOG = [
  {
   "pub": true,
+  "ver": "v1.0.44 Release",
+  "items": [
+   "CHANGED: the <b>Synced progress from your other device</b> pop-up is gone. Instead a small <b>cardboard box</b> icon appears <b>under the version number</b>: data goes into the box and the box closes. It now only shows when your progress <b>really syncs</b> (something new was saved to or downloaded from the cloud), not every few seconds. Syncs are also batched a little longer, and nothing is uploaded if the cloud already has the same data",
+   "REMOVED: the <b>Click anywhere to turn the sound on</b> pop-up at the bottom of the screen. The sound still turns on with your first click or key press"
+  ]
+ },
+ {
+  "pub": true,
   "ver": "v1.0.43 Release",
   "items": [
    "<b>NEW MAP: The Asphalt!</b> Reach <b>level 50</b> to unlock it. A school asphalt court with a <b>basketball court</b> and a <b>four square court</b> painted in white. Kebabs follow the painted lines, and <b>more lines appear on the second track</b> (wave 10) and the third (wave 40).",
@@ -4661,7 +4679,7 @@
    "SPEED: <b>kebabs are drawn from a saved picture too</b> (same Settings option as the teachers, <b>Fast teacher drawing</b>) and all kebab health bars are drawn together, so waves with lots of kebabs run smoother. Tech Savvy's racecar smoke and bursts are also much lighter (that was causing lag). Everything looks the same.",
    "In the All You Need to Know teacher demos you can now <b>click the teacher</b> when the ultimate is ready to fire the real ultimate.",
    "ENHANCED EFFECTS: the <b>Wise Sheikh's SHEBAB! ultimate</b> has a much cooler effect: a white-hot flash, three shockwave rings that spread out to the blast range, golden light rays, Arabic letters spinning outwards, flying sparks and a screen shake. (Low-effects mode shows a lighter version.)",
-   "FIXED: <b>sound problems on the website</b>. Browsers keep sound locked until you click or press a key on the page, and lock it again after every reload. Before, the game kept queuing sounds while it was locked and they all went off at once (or late) when it unlocked. Now sounds are skipped while it is locked, the first click unlocks it and plays on time, any key or click unlocks it, and a small <b>Click anywhere to turn the sound on</b> hint shows until the sound is on.",
+   "FIXED: <b>sound problems on the website</b>. Browsers keep sound locked until you click or press a key on the page, and lock it again after every reload. Before, the game kept queuing sounds while it was locked and they all went off at once (or late) when it unlocked. Now sounds are skipped while it is locked, the first click unlocks it and plays on time, and any key or click unlocks it.",
    "FASTER OPENING on the website: the website's saved copy (service worker) now opens the game straight from your device instead of checking the network and re-saving the whole 8 MB file every time. New versions still arrive through the <b>Update Now</b> banner.",
    "FIXED: <b>syncing between devices</b>. Before, every device uploaded its whole copy and the last one to upload won, so signing in or linking on a second device (for example a PC) could wipe skins, buffs, purchases and saved battles you had on the first one. Now every sync <b>downloads the cloud save and merges it</b> with the device's own before uploading: skins, items, car skins, buffs, achievements and battle slots from both devices are kept, best waves and XP take the higher number, and Positives add up what each device earned and spent. Your look/equipped skins follow the device that changed them last (an empty one never wipes a filled one), and a saved battle is never deleted by a merge.",
    "Linking a local account to a Google account that already has progress now <b>merges</b> the two instead of overwriting the cloud, and your device checks the cloud again when you open the game, come back to the tab, and every couple of minutes, so changes made on another device show up. If the cloud can't be reached, nothing is uploaded (so an old copy can't overwrite a newer one).",
@@ -7787,12 +7805,19 @@
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
             };
         }
+        // the small "data goes into a box, the box closes" icon under the version tag: shown only when progress is really being synced
+        function syncIconPlay() {
+            try {
+                const el = document.getElementById('syncIcon'); if (!el) return;
+                el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+            } catch (e) {}
+        }
         let _syncBusy = false, _syncAgain = false, _syncTimer = null, _syncLastAt = 0;
         // Anything that changes the account calls this: a sync (download, merge, upload) runs ~1.5 s later (changes in between are batched)
         function pushAccountToCloud(acc) {
             if (!acc || !acc.cloudUid || !cloudAuthReady) return;
             clearTimeout(_syncTimer);
-            _syncTimer = setTimeout(() => { cloudSyncNow(); }, 1500);
+            _syncTimer = setTimeout(() => { cloudSyncNow(); }, 4000);
         }
         // runs a sync right now if one is waiting (used before the page reloads); resolves when it is done
         function cloudFlushNow() {
@@ -7818,11 +7843,17 @@
                 const changed = doc.exists && fp(merged) !== fp(cur);
                 accounts[key] = Object.assign({}, cur, merged);
                 saveAccounts(accounts);
+                // a real sync only happens when something differs: nothing is uploaded (and no icon shows) if the cloud already has this exact data
+                const pay = _cloudPayload(accounts[key]); delete pay.updatedAt;
+                const stab = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x)) ? Object.keys(x).sort().reduce((o, kk) => { o[kk] = x[kk]; return o; }, {}) : x);
+                let needUp = !doc.exists;
+                if (!needUp) { const d = doc.data() || {}; for (const k in pay) { if (stab(pay[k] === undefined ? null : pay[k]) !== stab(d[k] === undefined ? null : d[k])) { needUp = true; break; } } }
+                if (!needUp && !changed) return;
+                syncIconPlay();
                 return ref.set(_cloudPayload(accounts[key]), { merge: true }).then(() => {
                     firebase.firestore().collection('usernames').doc(accounts[key].username.toLowerCase())
                         .set({ uid, username: accounts[key].username }).catch(() => {});
                     if (changed) {
-                        showToast('Synced progress from your other device!', 3200);
                         try { updateAccountCornerBtn(); const el = document.getElementById('pshopBalance'); if (el) el.textContent = getPositives(); } catch (e) {}
                     }
                 });
@@ -9449,6 +9480,7 @@
                     'Press <b>Sign Up</b> in the main menu to make an account with a username and password, or <b>sign in with Google</b>. It is saved on this device.',
                     'Your account remembers your <b>best wave survived</b> and when you were last online.',
                     'You can <b>link a Google account</b> to back up your progress and pick it up on another device (Synced).',
+                    'When your progress really syncs with the cloud, a small <b>cardboard box</b> icon appears <b>under the version number</b> (top left): data goes into the box and the box closes. It only shows when something was actually saved or downloaded.',
                     '<b>Syncing never wipes your progress.</b> Each device downloads your cloud save and <b>merges</b> it with its own before uploading: skins, items, car skins, buffs, achievements and saved battles from both devices are kept, best waves and XP take the higher number, and Positives add up what each device earned and spent. Your look follows whichever device changed it last. It syncs when you open the game, come back to the tab, change something, and every couple of minutes. If you link an account to a Google account that already has progress, the two are merged.',
                     '<b>Forgot your password?</b> On the Log In screen press <b>Forgot your password?</b>, then <b>Verify with Google</b> and pick your Google account. You can then choose a new password. You do not need your username or old password. This works on any device, as long as the account is <b>linked to Google</b>.',
                     '<b>Game password:</b> an account made with Google (or linked to it) starts with no game password and you log in with the <b>Sign in with Google</b> button. In your <b>Profile</b> press <b>Set one</b> (or <b>Change</b>) to also log in with your username and password. That password is kept on <b>this device only</b>, so on a new device use Sign in with Google.',
@@ -9736,7 +9768,7 @@
                     ['Can I get my coins back for a removed teacher?', 'No.'],
                                         ['Can I skip the cutscenes?', 'Yes: the only cutscene left in a normal battle is the one when your school falls. Click or press any key to skip it, or turn on <b>Skip losing cutscene</b> in Settings.'],
                     ['No sound during the intro on a fresh visit.', 'Browsers keep sound locked until you click or press a key on the page. The intro stays silent until then; after your first click sound works everywhere (and the menu music starts).'],
-                    ['No sound / the sound starts late.', 'Browsers keep sound locked until you click or press a key on the page (and again after a reload). Click anywhere and it turns on; a small "Click anywhere to turn the sound on" hint shows until it does.'],
+                    ['No sound / the sound starts late.', 'Browsers keep sound locked until you click or press a key on the page (and again after a reload). Click or press any key and it turns on.'],
                     ['The game is lagging.', 'Settings → Graphics quality: Low, or leave Auto low-effects and Fast teacher drawing on.'],
                     ['The game paused itself?', 'The shop being open or pressing P / Esc pauses it. With background play on it keeps running when you tab out.'],
                     ['How do I change the look?', 'Settings → Theme.'],
@@ -21923,18 +21955,6 @@
         (function audioUnlock() {
             const un = () => { try { if (audioContext.state !== 'running') audioContext.resume(); } catch (e) {} };
             ['pointerdown', 'keydown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, un, true));
-            const hint = document.createElement('div');
-            hint.id = 'audioHint';
-            hint.textContent = 'Click anywhere to turn the sound on';
-            hint.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;padding:8px 16px;border-radius:999px;background:rgba(10,14,28,.88);border:2px solid rgba(255,215,0,.7);color:#ffe27a;font:700 14px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .35s ease';
-            document.body.appendChild(hint);
-            const upd = () => {
-                let need = false;
-                try { need = (settings.sfx || settings.music) && !document.hidden && audioContext.state !== 'running' && performance.now() > 1200; } catch (e) {}
-                hint.style.opacity = need ? '1' : '0';
-            };
-            try { audioContext.addEventListener('statechange', upd); } catch (e) {}
-            setInterval(upd, 500);
         })();
         
         refreshTowerCostLabels();
