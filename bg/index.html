@@ -2102,6 +2102,8 @@
             color: #1a1a1a;
         }
         .pshop-bottom-text small { display: block; font-size: 12px; letter-spacing: 1px; font-weight: 600; margin-top: 3px; }
+        .pshop-deskoff { display: none; position: fixed; top: 24px; right: 28px; z-index: 5; font-size: 13px !important; padding: 7px 14px !important; background: linear-gradient(135deg, #FFD700, #FFB300); color: #3a2a00; font-weight: 900; letter-spacing: .6px; border-radius: 12px; box-shadow: 0 3px 0 rgba(0,0,0,.45); white-space: nowrap; }
+        body.is-desktop .pshop-deskoff { display: inline-block; }
         .pshop-balance {
             background: #1a1a1a;
             color: #7CFF7C;
@@ -3398,7 +3400,7 @@ window.UDR_BG_ONLY=true;
 <body>
     <!-- VERSION TAG - keep in sync with the desktop app's package.json
          "version" field every time the game is updated -->
-    <div id="versionTag">v1.0.45 Release</div>
+    <div id="versionTag">v1.0.46 Release</div>
     <div id="syncIcon" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><g class="si-data"><rect x="12.5" y="1" width="7" height="2.6" rx="1.3" fill="#7CF"/><rect x="12.5" y="5" width="7" height="2.6" rx="1.3" fill="#7CF" opacity=".8"/><rect x="12.5" y="9" width="7" height="2.6" rx="1.3" fill="#7CF" opacity=".6"/></g><path class="si-box" d="M5 15h22l-1.6 12.5a2 2 0 0 1-2 1.7H8.6a2 2 0 0 1-2-1.7z" fill="#C8924B" stroke="#6b4420" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 15v5l3-1.4 3 1.4v-5" fill="#e6b872" opacity=".9"/><g class="si-lid"><path d="M3.5 11.2h25v4H3.5z" fill="#DDA55D" stroke="#6b4420" stroke-width="1.4" stroke-linejoin="round"/></g></svg></div>
 
     <!-- PWA UPDATE BANNER -->
@@ -3953,6 +3955,7 @@ window.UDR_BG_ONLY=true;
                         <button class="pshop-tab" id="pTabAddons" onclick="pShopTab('addons')">ADDONS</button>
                     </div>
                     <div class="pshop-balance"><span class="pshop-green-ico"></span><span id="pshopBalance">0</span> Positives</div>
+                    <div class="pshop-deskoff">DESKTOP APP: 15% OFF EVERYTHING</div>
                     <button class="pshop-close-btn" onclick="closePlayerShop()">Close Shop</button>
                 </div>
             </div>
@@ -4301,6 +4304,11 @@ window.UDR_BG_ONLY=true;
         // ===== BATTLE SAVE SLOTS (one list of saved battles per map) =====
         // acc.savedGames = { normal: [save|null, ...], quad: [...] }. Everyone has 1 slot per map;
         // each "Battle Slot" bought in the shop (acc.battleSlots, max 4) adds one more slot on every map.
+        // DESKTOP APP PERK: everything bought in the main menu shop is 15% cheaper in the Windows desktop app
+        const IS_DESKTOP = !!(window.desktopApp || window.desktopAuth) || /Electron\//.test(navigator.userAgent || '');
+        const DESKTOP_DISCOUNT = 0.15;
+        try { if (IS_DESKTOP) document.addEventListener('DOMContentLoaded', () => document.body.classList.add('is-desktop')); } catch (e) {}
+        function dp(p) { return (IS_DESKTOP && p > 0) ? Math.max(1, Math.round(p * (1 - DESKTOP_DISCOUNT))) : p; }
         const BATTLE_SLOT_MAX = 4, BATTLE_SLOT_PRICE = 300;
         function battleSlotsBought(a) { a = a || getCurrentAccount(); return Math.max(0, Math.min(BATTLE_SLOT_MAX, (a && a.battleSlots) || 0)); }
         function slotCount(a) { return 1 + battleSlotsBought(a); }
@@ -4327,11 +4335,11 @@ window.UDR_BG_ONLY=true;
             const a = getCurrentAccount();
             if (!a || pShopState !== 'open') return;
             if (battleSlotsBought(a) >= BATTLE_SLOT_MAX) return;
-            if ((a.positives || 0) < BATTLE_SLOT_PRICE) {
-                const line = 'A Battle Slot costs ' + BATTLE_SLOT_PRICE + ' Positives. Keep collecting!';
+            if ((a.positives || 0) < dp(BATTLE_SLOT_PRICE)) {
+                const line = 'A Battle Slot costs ' + dp(BATTLE_SLOT_PRICE) + ' Positives. Keep collecting!';
                 pNpcSay(line, () => pNpcSchedule(line.length)); return;
             }
-            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - BATTLE_SLOT_PRICE; acc.battleSlots = battleSlotsBought(acc) + 1; });
+            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - dp(BATTLE_SLOT_PRICE); acc.battleSlots = battleSlotsBought(acc) + 1; });
             achStat('menuBuys'); achStatMax('slotsBought', battleSlotsBought());
             if (typeof playMoneySound === 'function') playMoneySound();
             document.getElementById('pshopBalance').textContent = getPositives();
@@ -4667,6 +4675,14 @@ window.UDR_BG_ONLY=true;
         // WHEN PUBLISHED: join every named entry above the last publish into ONE entry { pub: true, ver: 'vX Release', items: [all their bullets] }
         // (no name, no date). Older entries that never had a version are { pub: true, title: 'date text', items }.
         const UPDATE_LOG = [
+ {
+  "pub": true,
+  "ver": "v1.0.46 Release",
+  "items": [
+   "NEW: <b>Desktop app perk: 15% off the main menu shop!</b> Skins, themes, cosmetics, car skins, teacher buffs and Battle Slots are all 15% cheaper when you play in the Windows desktop app. The shop shows a gold <b>DESKTOP APP</b> badge there",
+   "The <b>desktop app is back up to date</b> (it was stuck on v1.0.39). It is the full game built in, so it plays <b>offline</b>. Online Mode, friends, chat and cloud sync need the internet and stay off while you are offline"
+  ]
+ },
  {
   "pub": true,
   "ver": "v1.0.45 Release",
@@ -5943,8 +5959,8 @@ window.UDR_BG_ONLY=true;
         function buyCarSkin(k) {
             const d = CAR_SKINS[k], a = getCurrentAccount();
             if (!d || !a || pShopState !== 'open' || carOwned(k)) return;
-            if ((a.positives || 0) < CAR_SKIN_PRICE) { pNpcSay('A car skin costs ' + CAR_SKIN_PRICE + ' Positives. Keep earning them!'); return; }
-            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - CAR_SKIN_PRICE; acc.carSkins = acc.carSkins || []; acc.carSkins.push(k); });
+            if ((a.positives || 0) < dp(CAR_SKIN_PRICE)) { pNpcSay('A car skin costs ' + dp(CAR_SKIN_PRICE) + ' Positives. Keep earning them!'); return; }
+            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - dp(CAR_SKIN_PRICE); acc.carSkins = acc.carSkins || []; acc.carSkins.push(k); });
             document.getElementById('pshopBalance').textContent = getPositives();
             achStat('menuBuys');
             if (typeof playMoneySound === 'function') playMoneySound();
@@ -6482,8 +6498,8 @@ window.UDR_BG_ONLY=true;
             const d = SKIN_DEFS[key], a = getCurrentAccount();
             if (!d || !a || !d.price || pShopState !== 'open') return;
             if (achOwned(key)) return;
-            if ((a.positives || 0) < d.price) { pNpcSay('You need ' + d.price + ' Positives for that one. Keep earning them from achievements!'); return; }
-            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - d.price; acc.skins = acc.skins || []; acc.skins.push(key); });
+            if ((a.positives || 0) < dp(d.price)) { pNpcSay('You need ' + dp(d.price) + ' Positives for that one. Keep earning them from achievements!'); return; }
+            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - dp(d.price); acc.skins = acc.skins || []; acc.skins.push(key); });
             document.getElementById('pshopBalance').textContent = getPositives();
             achStat('menuBuys');
             if (typeof playMoneySound === 'function') playMoneySound();
@@ -6802,7 +6818,7 @@ window.UDR_BG_ONLY=true;
             Object.keys(THEME_DEFS).forEach(id => {
                 const d = THEME_DEFS[id], own = themeOwned(id, acc);
                 h += '<div class="theme-chip-wrap"><button class="cust-chip' + (cur === id ? ' on' : '') + (own ? '' : ' lock') + '"' + (own ? ' onclick="setLook(\'theme\',\'' + id + '\')"' : ' title="Buy it in the shop (THEMES tab)"') +
-                    '><span class="sw" style="background:linear-gradient(135deg,' + d.a + ',' + d.b + ')">' + d.e + '</span>' + d.name + (own ? '' : ' · ' + d.price + '') + '</button>' +
+                    '><span class="sw" style="background:linear-gradient(135deg,' + d.a + ',' + d.b + ')">' + d.e + '</span>' + d.name + (own ? '' : ' · ' + dp(d.price) + '') + '</button>' +
                     '<button class="theme-prev-btn" onclick="themePreview(\'' + id + '\',\'custom\')">Preview</button></div>';
             });
             return h + '</div>';
@@ -6819,8 +6835,8 @@ window.UDR_BG_ONLY=true;
         function buyTheme(id) {
             const a = getCurrentAccount(), d = THEME_DEFS[id];
             if (!d || !a || !d.price || themeOwned(id, a)) return false;
-            if ((a.positives || 0) < d.price) { if (pShopState === 'open') pNpcSay('You need ' + d.price + ' Positives for that one. Defeat kebabs to earn more!'); return false; }
-            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - d.price; acc.items = (acc.items || []).concat(['theme:' + id]); });
+            if ((a.positives || 0) < dp(d.price)) { if (pShopState === 'open') pNpcSay('You need ' + dp(d.price) + ' Positives for that one. Defeat kebabs to earn more!'); return false; }
+            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - dp(d.price); acc.items = (acc.items || []).concat(['theme:' + id]); });
             const bal = document.getElementById('pshopBalance'); if (bal) bal.textContent = getPositives();
             achStat('menuBuys');
             if (typeof playMoneySound === 'function') playMoneySound();
@@ -6857,7 +6873,7 @@ window.UDR_BG_ONLY=true;
             let h = '';
             if (!a) h = '<span class="tp-note">Sign in to own themes</span>';
             else if (themeOwned(id, a)) h = accountTheme() === id ? '<span class="tp-note">✓ Equipped</span>' : '<button class="tp-btn" onclick="themePreviewEquip()">Equip</button>';
-            else if (tpFrom === 'shop') h = '<button class="tp-btn" onclick="themePreviewBuy()">' + d.price + ' Buy</button>';
+            else if (tpFrom === 'shop') h = '<button class="tp-btn" onclick="themePreviewBuy()">' + dp(d.price) + ' Buy</button>';
             else h = '<span class="tp-note">Buy it in the shop (THEMES tab)</span>';
             el.innerHTML = h;
         }
@@ -6897,8 +6913,8 @@ window.UDR_BG_ONLY=true;
             const d = isBg ? PROFILE_BGS[key.slice(3)] : COSMETICS[key];
             if (!d || !a || pShopState !== 'open' || !d.price) return;
             if (cosOwned(key)) return;
-            if ((a.positives || 0) < d.price) { pNpcSay('You need ' + d.price + ' Positives for that one. Defeat kebabs to earn more!'); return; }
-            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - d.price; acc.items = (acc.items || []).concat([key]); });
+            if ((a.positives || 0) < dp(d.price)) { pNpcSay('You need ' + dp(d.price) + ' Positives for that one. Defeat kebabs to earn more!'); return; }
+            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - dp(d.price); acc.items = (acc.items || []).concat([key]); });
             document.getElementById('pshopBalance').textContent = getPositives();
             achStat('menuBuys');
             if (typeof playMoneySound === 'function') playMoneySound();
@@ -6934,7 +6950,7 @@ window.UDR_BG_ONLY=true;
                 out += '<div class="skin-sec"><h3>' + TEACHER_NAMES[type] + '</h3><div class="skin-tiles">' + tiles.map(([k, nm, owned]) =>
                     '<div class="skin-tile' + (eq === k ? ' on' : '') + (owned ? '' : ' locked') + '"><canvas width="84" height="104" data-prev="' + type + '|' + k + '"></canvas><b>' + nm + '</b>' +
                     (owned ? (eq === k ? '<span class="skin-eq">Equipped</span>' : '<button onclick="equipSkin(\'' + type + '\',\'' + k + '\')">Equip</button>')
-                        : '<span class="skin-lock">' + SKIN_DEFS[k].how + (SKIN_DEFS[k].price ? ' (' + SKIN_DEFS[k].price + ')' : '') + '</span>') + '</div>').join('') + '</div>';
+                        : '<span class="skin-lock">' + SKIN_DEFS[k].how + (SKIN_DEFS[k].price ? ' (' + dp(SKIN_DEFS[k].price) + ')' : '') + '</span>') + '</div>').join('') + '</div>';
                 if (type === 'tech') {
                     const eqc = carEquip();
                     out += '<div class="car-drop" onclick="toggleCarSkins()" style="cursor:pointer;margin-top:10px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center"><b>Car skins</b><span style="font-size:18px">' + (carSkinsOpen ? '▴' : '▾') + '</span></div>';
@@ -9239,6 +9255,7 @@ window.UDR_BG_ONLY=true;
                     'A slot with a saved battle shows its wave, teachers and school health. Press it to <b>▶ continue</b>, or press <b></b> to delete it. An empty slot starts a <b>new battle</b>.',
                     '<b>Save &amp; Quit</b> saves into the slot you started that battle in. Losing a battle clears its slot.',
                     'Everyone has <b>1 slot per map</b>. You need to be signed in to save. If every slot on a map is full, clicking the map says <b>"No save slots left, delete one"</b>: press on a saved battle first.',
+                    'In the <b>desktop app</b> everything in the main menu shop is <b>15% off</b> (the shop shows a gold DESKTOP APP badge and the lower prices).',
                     'In the main menu shop, the <b>ADDONS</b> tab sells the <b>Battle Slot</b> for <b>' + BATTLE_SLOT_PRICE + '</b>: <b>one more slot on all maps</b>. You can buy it <b>' + BATTLE_SLOT_MAX + ' times</b> (up to ' + (1 + BATTLE_SLOT_MAX) + ' slots per map), then it is greyed out.',
                     'Saved battles are saved on your account and sync to the cloud. New game changes also apply to saved battles.'
                 ]) },
@@ -9755,7 +9772,7 @@ window.UDR_BG_ONLY=true;
                     '<b>Credits</b>: made by Jaiden Maximiliano Hernandez.',
                     '<b>Disclaimer</b>: the "made with AI" note. It also pops up the first time you open the game, followed by the ' + gLink('welcome', 'Welcome Guide') + '.',
                     'In the <b>browser version</b>, when a new version is out a pink bar says <b>A new version is available!</b>. Press <b>Update Now</b> and a loading screen with a progress bar shows while the new version downloads, then the page refreshes by itself. Simply reopening the link also loads the newest version.',
-                    'The game also runs as a <b>desktop app</b> for Windows, which updates itself.'
+                    'The game also runs as a <b>desktop app</b> for Windows, which updates itself. It plays <b>offline</b> too (Online Mode, friends, chat and cloud sync need the internet) and everything you buy in the main menu shop is <b>15% cheaper</b> in the desktop app.'
                 ]) },
 
             { id: 'strategy', group: 'more', icon: '', title: 'Strategy Guide', html: () =>
@@ -12535,11 +12552,11 @@ window.UDR_BG_ONLY=true;
                 const line = 'Teacher buffs unlock at level ' + BUFF_UNLOCK_LEVEL + '. You are level ' + lvlText(accLevel(a)) + ', so keep playing!';
                 pNpcSay(line, () => pNpcSchedule(line.length)); return;
             }
-            if ((a.positives || 0) < d.price) {
-                const line = 'You need ' + d.price + ' Positives for ' + d.name + '. That is a lot, so keep collecting!';
+            if ((a.positives || 0) < dp(d.price)) {
+                const line = 'You need ' + dp(d.price) + ' Positives for ' + d.name + '. That is a lot, so keep collecting!';
                 pNpcSay(line, () => pNpcSchedule(line.length)); return;
             }
-            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - d.price; acc.buffs = Object.assign({}, acc.buffs || {}, { [type]: true }); });
+            updateCurrentAccount(acc => { acc.positives = (acc.positives || 0) - dp(d.price); acc.buffs = Object.assign({}, acc.buffs || {}, { [type]: true }); });
             _buffCache.t = -9999;
             achStat('menuBuys'); achStatMax('buffsOwned', Object.keys(getCurrentAccount().buffs || {}).length);
             if (typeof playMoneySound === 'function') playMoneySound();
@@ -14102,7 +14119,7 @@ window.UDR_BG_ONLY=true;
                     const d = TEACHER_BUFFS[k], own = buffOwned(k);
                     const acc0 = getCurrentAccount(), lockedLvl = !own && !buffLevelOk(acc0);
                     return '<div class="pbuff-card"><div class="pbuff-ico">' + d.icon + '</div><div class="pskin-info"><b>' + d.name + '<small>' + d.teacher + '</small></b><span>' + d.desc + '</span>' +
-                        (own ? '<span class="pskin-own">✓ Owned</span><span style="color:#aab4d8;font-size:11px">Equip it in your profile → Buffs</span>' : (lockedLvl ? '<span class="pskin-own" style="color:#ffb74d">Unlocks at level ' + BUFF_UNLOCK_LEVEL + '</span>' : '<button onclick="buyTeacherBuff(\'' + k + '\')">' + d.price + ' Buy</button>')) + '</div></div>';
+                        (own ? '<span class="pskin-own">✓ Owned</span><span style="color:#aab4d8;font-size:11px">Equip it in your profile → Buffs</span>' : (lockedLvl ? '<span class="pskin-own" style="color:#ffb74d">Unlocks at level ' + BUFF_UNLOCK_LEVEL + '</span>' : '<button onclick="buyTeacherBuff(\'' + k + '\')">' + dp(d.price) + ' Buy</button>')) + '</div></div>';
                 };
                 s1.innerHTML = '<div class="pshop-menu-title">Teacher Buffs</div><div class="pshop-menu-sub">UPGRADES FOR YOUR TEACHERS</div><div class="pshop-scroll">' + Object.keys(TEACHER_BUFFS).map(buffCard).join('') + '</div>';
                 s2.innerHTML = pRackPanel([60, 170]);
@@ -14110,26 +14127,26 @@ window.UDR_BG_ONLY=true;
                 const card = k => {
                     const d = SKIN_DEFS[k], own = achOwned(k);
                     return '<div class="pskin-card"><canvas width="52" height="68" data-prev="' + d.type + '|' + k + '"></canvas><div class="pskin-info"><b>' + TEACHER_NAMES[d.type] + (d.kind === 'abudawud' || d.kind === 'twin' || d.kind === 'glasses' || d.kind === 'old1' || d.kind === 'old2' ? ': ' + d.name : '') + '</b>' +
-                        (own ? '<span class="pskin-own">✓ Owned</span>' : '<button onclick="buyShopSkin(\'' + k + '\')">' + d.price + ' Buy</button>') + '</div></div>';
+                        (own ? '<span class="pskin-own">✓ Owned</span>' : '<button onclick="buyShopSkin(\'' + k + '\')">' + dp(d.price) + ' Buy</button>') + '</div></div>';
                 };
                 const kindKeys = kind => Object.keys(SKIN_DEFS).filter(k => SKIN_DEFS[k].kind === kind && SKIN_DEFS[k].price);
                 s1.innerHTML = '<div class="pshop-menu-title">Fancy Suit</div><div class="pshop-menu-sub">SKINS</div><div class="pshop-scroll">' + kindKeys('suit').map(card).join('') + '</div>';
                 s2.innerHTML = '<div class="pshop-menu-title">Sporty, Modern &amp; Special</div><div class="pshop-menu-sub">SKINS</div><div class="pshop-scroll">' + kindKeys('sporty').concat(kindKeys('modern'), kindKeys('twin'), kindKeys('abudawud'), kindKeys('glasses'), kindKeys('old1'), kindKeys('old2')).map(card).join('') + '</div>';
                 s2.querySelector('.pshop-scroll').insertAdjacentHTML('beforeend', '<div class="pshop-menu-sub" style="margin:8px 10px 4px">TECH SAVVY\'S CAR · HALF PRICE</div>' + Object.keys(CAR_SKINS).map(k => '<div class="pskin-card"><canvas width="52" height="68" data-car="' + k + '"></canvas><div class="pskin-info"><b>Car: ' + CAR_SKINS[k].name + '</b>' +
-                    (carOwned(k) ? '<span class="pskin-own">✓ Owned</span>' : '<button onclick="buyCarSkin(\'' + k + '\')">' + CAR_SKIN_PRICE + ' Buy</button>') + '</div></div>').join(''));
+                    (carOwned(k) ? '<span class="pskin-own">✓ Owned</span>' : '<button onclick="buyCarSkin(\'' + k + '\')">' + dp(CAR_SKIN_PRICE) + ' Buy</button>') + '</div></div>').join(''));
                 drawAllPreviews(s1); drawAllPreviews(s2);
             } else if (pShopTabId === 'addons') {
                 const n = battleSlotsBought(), max = BATTLE_SLOT_MAX, full = n >= max;
                 s1.innerHTML = '<div class="pshop-menu-title">Addons</div><div class="pshop-menu-sub">EXTRAS FOR YOUR ACCOUNT</div><div class="pshop-scroll">' +
                     '<div class="pbuff-card"><div class="pbuff-ico"></div><div class="pskin-info"><b>Battle Slot<small>All maps</small></b><span>One more save slot on every map. You have ' + (1 + n) + ' of ' + (1 + max) + ' slots.</span>' +
-                    (full ? '<span class="pskin-own">✓ All bought</span><button disabled style="opacity:.45;cursor:not-allowed">Maxed out</button>' : '<button onclick="buyBattleSlot()">' + BATTLE_SLOT_PRICE + ' Buy (' + n + '/' + max + ')</button>') + '</div></div></div>';
+                    (full ? '<span class="pskin-own">✓ All bought</span><button disabled style="opacity:.45;cursor:not-allowed">Maxed out</button>' : '<button onclick="buyBattleSlot()">' + dp(BATTLE_SLOT_PRICE) + ' Buy (' + n + '/' + max + ')</button>') + '</div></div></div>';
                 s2.innerHTML = pRackPanel([60, 170]);
             } else if (pShopTabId === 'themes') {
                 const tCard = id => {
                     const d = THEME_DEFS[id], own = themeOwned(id);
                     return '<div class="pcos-card"><div class="sw" style="background:linear-gradient(135deg,' + d.a + ',' + d.b + ')">' + d.e + '</div><div class="pskin-info"><b>' + d.name + '</b><span style="font-size:10px;color:#aab4d8">' + d.desc + '</span>' +
                         '<div style="display:flex;gap:6px;flex-wrap:wrap"><button onclick="themePreview(\'' + id + '\',\'shop\')">Preview</button>' +
-                        (own ? '<span class="pskin-own">✓ ' + (id === 'classic' ? 'Free' : 'Owned') + '</span>' : '<button onclick="buyThemeBtn(\'' + id + '\')">' + d.price + ' Buy</button>') + '</div></div></div>';
+                        (own ? '<span class="pskin-own">✓ ' + (id === 'classic' ? 'Free' : 'Owned') + '</span>' : '<button onclick="buyThemeBtn(\'' + id + '\')">' + dp(d.price) + ' Buy</button>') + '</div></div></div>';
                 };
                 const ids = Object.keys(THEME_DEFS), half = Math.ceil(ids.length / 2);
                 s1.innerHTML = '<div class="pshop-menu-title">Themes</div><div class="pshop-menu-sub">MENUS &amp; MAPS</div><div class="pshop-scroll">' + ids.slice(0, half).map(tCard).join('') + '</div>';
@@ -14138,12 +14155,12 @@ window.UDR_BG_ONLY=true;
                 const accCard = k => {
                     const d = COSMETICS[k], own = cosOwned(k);
                     return '<div class="pcos-card"><canvas width="72" height="92" data-cos="' + k + '"></canvas><div class="pskin-info"><b>' + d.name + '</b>' +
-                        (own ? '<span class="pskin-own">✓ Owned</span>' : '<button onclick="buyCosmetic(\'' + k + '\')">' + d.price + ' Buy</button>') + '</div></div>';
+                        (own ? '<span class="pskin-own">✓ Owned</span>' : '<button onclick="buyCosmetic(\'' + k + '\')">' + dp(d.price) + ' Buy</button>') + '</div></div>';
                 };
                 const bgCard = id => {
                     const d = PROFILE_BGS[id], own = bgOwned(id);
                     return '<div class="pcos-card"><div class="sw" style="background:linear-gradient(135deg,' + d.a + ',' + d.b + ')">' + d.e + '</div><div class="pskin-info"><b>' + d.name + '</b>' +
-                        (own ? '<span class="pskin-own">✓ ' + (id === 'hall' ? 'Free' : 'Owned') + '</span>' : '<button onclick="buyCosmetic(\'bg:' + id + '\')">' + d.price + ' Buy</button>') + '</div></div>';
+                        (own ? '<span class="pskin-own">✓ ' + (id === 'hall' ? 'Free' : 'Owned') + '</span>' : '<button onclick="buyCosmetic(\'bg:' + id + '\')">' + dp(d.price) + ' Buy</button>') + '</div></div>';
                 };
                 s1.innerHTML = '<div class="pshop-menu-title">Accessories</div><div class="pshop-menu-sub">HATS · GLASSES · NECK</div><div class="pshop-scroll">' + Object.keys(COSMETICS).map(accCard).join('') + '</div>';
                 s2.innerHTML = '<div class="pshop-menu-title">Backgrounds</div><div class="pshop-menu-sub">FOR YOUR PROFILE</div><div class="pshop-scroll">' + Object.keys(PROFILE_BGS).map(bgCard).join('') + '</div>';

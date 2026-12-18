@@ -2,7 +2,7 @@
 // The game opens straight from the copy saved on the device (fast: no 8 MB network check or re-save on every visit).
 // A new version arrives through the "Update Now" banner: bumping CACHE_VERSION on every publish makes the browser install the
 // new worker, which downloads the fresh files into its own cache first. Bump CACHE_VERSION on every publish.
-const CACHE_VERSION = 'ugd-v41';
+const CACHE_VERSION = 'ugd-v42';
 const CACHE_NAME = 'unity-defense-remastered-' + CACHE_VERSION;
 
 const ASSETS_TO_CACHE = [

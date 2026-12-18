@@ -1,0 +1,48 @@
+{
+  "name": "unity-grammar-defense",
+  "version": "1.0.46",
+  "description": "Unity Defense Remastered",
+  "main": "main.js",
+  "author": "Jaiden Hernandez",
+  "scripts": {
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.8"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.jaidenhernandez.unitydefense",
+    "productName": "Unity Defense Remastered",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "google-auth.js",
+      "icon.png",
+      "unity_grammar_defense.html",
+      "package.json"
+    ],
+    "artifactName": "UnityDefense-Setup-${version}.${ext}",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://raw.githubusercontent.com/jaidendez69/Unity-Grammar-Defense-REMASTERED/main/releases/"
+      }
+    ]
+  }
+}
