@@ -1,8 +1,8 @@
-version: 1.0.39
+version: 1.0.46
 files:
-  - url: UnityDefense-Setup-1.0.39.exe
-    sha512: IorKLpMXo86GxgvKAw5GcIQOEduMpAt8bTbiSCji5JmKmUSMUSwL7zITfBb8YNTfHd0sgyc8DegKsvR6G8IDpw==
-    size: 79323082
-path: UnityDefense-Setup-1.0.39.exe
-sha512: IorKLpMXo86GxgvKAw5GcIQOEduMpAt8bTbiSCji5JmKmUSMUSwL7zITfBb8YNTfHd0sgyc8DegKsvR6G8IDpw==
-releaseDate: '2026-11-15T09:06:59.091Z'
+  - url: UnityDefense-Setup-1.0.46.exe
+    sha512: P8g8cY21ZxkvMToKN5a1Zv9o4z0Oyz7TPxvCxVmkTjvFLDwW1uP6ejRiYknG+9uaWgpNEYWscr+OpGCrkyQVnQ==
+    size: 89353060
+path: UnityDefense-Setup-1.0.46.exe
+sha512: P8g8cY21ZxkvMToKN5a1Zv9o4z0Oyz7TPxvCxVmkTjvFLDwW1uP6ejRiYknG+9uaWgpNEYWscr+OpGCrkyQVnQ==
+releaseDate: '2026-12-18T23:57:42.075Z'
